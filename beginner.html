@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Apprenez les bases de Python - Niveau Débutant. Variables, boucles, fonctions et plus encore.">
+    <title>Niveau Débutant | Learn Python</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="course-page">
+    <!-- Progress Bar -->
+    <div class="progress-bar">
+        <div class="progress-bar__fill"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header scrolled" id="header">
+        <nav class="nav container">
+            <a href="index.html" class="nav__logo">
+                <span class="logo__icon">🐍</span>
+                <span class="logo__text">Learn<span class="text-accent">Python</span></span>
+            </a>
+            <div class="nav__menu" id="nav-menu">
+                <ul class="nav__list">
+                    <li class="nav__item"><a href="index.html" class="nav__link">Accueil</a></li>
+                    <li class="nav__item"><a href="index.html#program" class="nav__link">Programme</a></li>
+                    <li class="nav__item"><a href="beginner.html" class="nav__link active">🟢 Débutant</a></li>
+                    <li class="nav__item"><a href="intermediate.html" class="nav__link">🟡 Intermédiaire</a></li>
+                    <li class="nav__item"><a href="advanced.html" class="nav__link">🔵 Avancé</a></li>
+                    <li class="nav__item"><a href="expert.html" class="nav__link">🔴 Expert</a></li>
+                </ul>
+                <button class="nav__close" id="nav-close" aria-label="Fermer le menu">
+                    <span>&times;</span>
+                </button>
+            </div>
+            <button class="nav__toggle" id="nav-toggle" aria-label="Ouvrir le menu">
+                <span class="hamburger"></span>
+            </button>
+        </nav>
+    </header>
+
+    <main class="main">
+        <!-- Course Hero -->
+        <section class="course-hero course-hero--beginner">
+            <div class="course-hero__bg"></div>
+            <div class="container">
+                <div class="course-hero__content">
+                    <span class="course-hero__badge">🟢 Niveau Débutant</span>
+                    <h1 class="course-hero__title">Les Fondamentaux de Python</h1>
+                    <p class="course-hero__description">
+                        Découvrez Python depuis zéro. Ce niveau vous guide à travers les concepts essentiels 
+                        de la programmation : variables, conditions, boucles, fonctions et structures de données.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Course Content -->
+        <div class="container">
+            <div class="course-layout">
+                <!-- Sidebar -->
+                <aside class="course-sidebar">
+                    <h3 class="course-sidebar__title">Chapitres</h3>
+                    <nav class="course-sidebar__nav">
+                        <ul class="course-sidebar__list">
+                            <li><a href="#chapter-1" class="course-sidebar__link active">1. Introduction à Python</a></li>
+                            <li><a href="#chapter-2" class="course-sidebar__link">2. Installation de Python</a></li>
+                            <li><a href="#chapter-3" class="course-sidebar__link">3. Premiers pas</a></li>
+                            <li><a href="#chapter-4" class="course-sidebar__link">4. Variables et types</a></li>
+                            <li><a href="#chapter-5" class="course-sidebar__link">5. Opérateurs</a></li>
+                            <li><a href="#chapter-6" class="course-sidebar__link">6. Les conditions</a></li>
+                            <li><a href="#chapter-7" class="course-sidebar__link">7. Les boucles</a></li>
+                            <li><a href="#chapter-8" class="course-sidebar__link">8. Les fonctions</a></li>
+                            <li><a href="#chapter-9" class="course-sidebar__link">9. Les listes</a></li>
+                            <li><a href="#chapter-10" class="course-sidebar__link">10. Les tuples</a></li>
+                            <li><a href="#chapter-11" class="course-sidebar__link">11. Les dictionnaires</a></li>
+                            <li><a href="#chapter-12" class="course-sidebar__link">12. Les ensembles</a></li>
+                            <li><a href="#chapter-13" class="course-sidebar__link">13. Erreurs et exceptions</a></li>
+                            <li><a href="#chapter-14" class="course-sidebar__link">14. Exercices pratiques</a></li>
+                        </ul>
+                    </nav>
+                </aside>
+
+                <!-- Main Content -->
+                <div class="course-content">
+                    
+                    <!-- Chapter 1: Introduction -->
+                    <article class="chapter" id="chapter-1">
+                        <header class="chapter__header">
+                            <span class="chapter__number">Chapitre 1</span>
+                            <h2 class="chapter__title">Introduction à Python</h2>
+                        </header>
+                        <div class="chapter__content">
+                            <h3>Qu'est-ce que Python ?</h3>
+                            <p>
+                                Python est un langage de programmation <strong>interprété</strong>, <strong>orienté objet</strong> 
+                                et de <strong>haut niveau</strong>. Créé par Guido van Rossum et publié pour la première fois en 1991, 
+                                Python est devenu l'un des langages les plus populaires au monde.
+                            </p>
+                            
+                            <h3>Pourquoi apprendre Python ?</h3>
+                            <p>Python présente de nombreux avantages qui en font un excellent choix pour débuter :</p>
+                            <ul>
+                                <li><strong>Syntaxe simple et lisible</strong> : Le code Python ressemble presque à du pseudo-code</li>
+                                <li><strong>Polyvalent</strong> : Web, data science, automatisation, IA, jeux vidéo...</li>
+                                <li><strong>Grande communauté</strong> : Des millions de développeurs et des milliers de bibliothèques</li>
+                                <li><strong>Très demandé</strong> : Parmi les langages les plus recherchés sur le marché du travail</li>
+                            </ul>
+
+                            <h3>Applications de Python</h3>
+                            <p>Python est utilisé dans de nombreux domaines :</p>
+                            <ul>
+                                <li><strong>Développement Web</strong> : Django, Flask, FastAPI</li>
+                                <li><strong>Data Science</strong> : Pandas, NumPy, Matplotlib</li>
+                                <li><strong>Machine Learning</strong> : TensorFlow, PyTorch, Scikit-learn</li>
+                                <li><strong>Automatisation</strong> : Scripts, web scraping, tests automatisés</li>
+                                <li><strong>Applications Desktop</strong> : Tkinter, PyQt</li>
+                            </ul>
+
+                            <div class="info-box info-box--tip">
+                                <div class="info-box__title">💡 Le saviez-vous ?</div>
+                                <div class="info-box__content">
+                                    Le nom "Python" ne vient pas du serpent, mais de la série comique britannique 
+                                    "Monty Python's Flying Circus" dont Guido van Rossum était fan !
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Chapter 2: Installation -->
+                    <article class="chapter" id="chapter-2">
+                        <header class="chapter__header">
+                            <span class="chapter__number">Chapitre 2</span>
+                            <h2 class="chapter__title">Installation de Python</h2>
+                        </header>
+                        <div class="chapter__content">
+                            <h3>Télécharger Python</h3>
+                            <p>
+                                Rendez-vous sur le site officiel <a href="https://python.org" target="_blank" rel="noopener">python.org</a> 
+                                et téléchargez la dernière version stable de Python (3.x).
+                            </p>
+
+                            <h3>Installation sur Windows</h3>
+                            <ol>
+                                <li>Téléchargez l'installateur depuis python.org</li>
+                                <li><strong>Important</strong> : Cochez "Add Python to PATH" lors de l'installation</li>
+                                <li>Cliquez sur "Install Now"</li>
+                                <li>Attendez la fin de l'installation</li>
+                            </ol>
+
+                            <h3>Installation sur macOS</h3>
+                            <p>macOS inclut Python, mais pour avoir la dernière version :</p>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Terminal</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code># Avec Homebrew
+brew install python3</code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Installation sur Linux</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Terminal</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code># Ubuntu/Debian
+sudo apt update
+sudo apt install python3 python3-pip
+
+# Fedora
+sudo dnf install python3</code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Vérifier l'installation</h3>
+                            <p>Ouvrez un terminal et tapez :</p>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Terminal</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code>python --version
+# ou
+python3 --version</code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Éditeurs de code recommandés</h3>
+                            <ul>
+                                <li><strong>VS Code</strong> : Gratuit, léger, extensible (recommandé pour débuter)</li>
+                                <li><strong>PyCharm</strong> : IDE complet, version gratuite disponible</li>
+                                <li><strong>Sublime Text</strong> : Rapide et léger</li>
+                                <li><strong>IDLE</strong> : Inclus avec Python, idéal pour les tests rapides</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <!-- Chapter 3: First Steps -->
+                    <article class="chapter" id="chapter-3">
+                        <header class="chapter__header">
+                            <span class="chapter__number">Chapitre 3</span>
+                            <h2 class="chapter__title">Premiers pas avec Python</h2>
+                        </header>
+                        <div class="chapter__content">
+                            <h3>Votre premier programme</h3>
+                            <p>
+                                Traditionnellement, le premier programme que l'on écrit dans un nouveau langage 
+                                affiche "Hello, World!". En Python, c'est très simple :
+                            </p>
+
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-builtin">print</span>(<span class="code-string">"Hello, World!"</span>)</code></pre>
+                                </div>
+                            </div>
+
+                            <p>Résultat :</p>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Sortie</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code>Hello, World!</code></pre>
+                                </div>
+                            </div>
+
+                            <h3>La fonction print()</h3>
+                            <p>
+                                <code>print()</code> est une fonction intégrée qui affiche du texte dans la console. 
+                                Vous pouvez afficher plusieurs éléments :
+                            </p>
+
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-comment"># Afficher du texte</span>
+<span class="code-builtin">print</span>(<span class="code-string">"Bonjour !"</span>)
+
+<span class="code-comment"># Afficher plusieurs éléments</span>
+<span class="code-builtin">print</span>(<span class="code-string">"Python"</span>, <span class="code-string">"est"</span>, <span class="code-string">"génial"</span>)
+
+<span class="code-comment"># Afficher des nombres</span>
+<span class="code-builtin">print</span>(<span class="code-number">42</span>)
+<span class="code-builtin">print</span>(<span class="code-number">3.14</span>)
+
+<span class="code-comment"># Mélanger texte et nombres</span>
+<span class="code-builtin">print</span>(<span class="code-string">"J'ai"</span>, <span class="code-number">25</span>, <span class="code-string">"ans"</span>)</code></pre>
+                                </div>
+                            </div>
+
+                            <h3>La fonction input()</h3>
+                            <p>
+                                <code>input()</code> permet de demander une entrée à l'utilisateur :
+                            </p>
+
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-comment"># Demander le nom de l'utilisateur</span>
+nom = <span class="code-builtin">input</span>(<span class="code-string">"Comment vous appelez-vous ? "</span>)
+<span class="code-builtin">print</span>(<span class="code-string">"Bonjour,"</span>, nom, <span class="code-string">"!"</span>)
+
+<span class="code-comment"># Attention : input() retourne toujours une chaîne de caractères</span>
+age = <span class="code-builtin">input</span>(<span class="code-string">"Quel âge avez-vous ? "</span>)
+<span class="code-builtin">print</span>(<span class="code-string">"Vous avez"</span>, age, <span class="code-string">"ans"</span>)</code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Les commentaires</h3>
+                            <p>Les commentaires sont ignorés par Python et servent à documenter le code :</p>
+
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-comment"># Ceci est un commentaire sur une ligne</span>
+
+<span class="code-string">"""
+Ceci est un commentaire
+sur plusieurs lignes
+(docstring)
+"""</span>
+
+<span class="code-builtin">print</span>(<span class="code-string">"Hello"</span>)  <span class="code-comment"># Commentaire en fin de ligne</span></code></pre>
+                                </div>
+                            </div>
+
+                            <div class="info-box info-box--tip">
+                                <div class="info-box__title">💡 Conseil</div>
+                                <div class="info-box__content">
+                                    Prenez l'habitude de commenter votre code. Cela vous aidera à comprendre 
+                                    votre propre code plus tard et facilitera la collaboration avec d'autres développeurs.
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Chapter 4: Variables and Types -->
+                    <article class="chapter" id="chapter-4">
+                        <header class="chapter__header">
+                            <span class="chapter__number">Chapitre 4</span>
+                            <h2 class="chapter__title">Variables et types de données</h2>
+                        </header>
+                        <div class="chapter__content">
+                            <h3>Qu'est-ce qu'une variable ?</h3>
+                            <p>
+                                Une variable est un conteneur qui stocke une valeur en mémoire. 
+                                En Python, on crée une variable simplement en lui assignant une valeur :
+                            </p>
+
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-comment"># Création de variables</span>
+nom = <span class="code-string">"Alice"</span>
+age = <span class="code-number">25</span>
+taille = <span class="code-number">1.75</span>
+est_etudiant = <span class="code-keyword">True</span>
+
+<span class="code-builtin">print</span>(nom, age, taille, est_etudiant)</code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Règles de nommage</h3>
+                            <ul>
+                                <li>Doit commencer par une lettre ou un underscore (_)</li>
+                                <li>Peut contenir lettres, chiffres et underscores</li>
+                                <li>Sensible à la casse (<code>age</code> ≠ <code>Age</code>)</li>
+                                <li>Ne peut pas être un mot-clé Python (if, for, while, etc.)</li>
+                            </ul>
+
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-comment"># ✅ Noms valides</span>
+mon_nom = <span class="code-string">"Alice"</span>
+_secret = <span class="code-number">42</span>
+age2024 = <span class="code-number">25</span>
+NomComplet = <span class="code-string">"Alice Dupont"</span>
+
+<span class="code-comment"># ❌ Noms invalides</span>
+<span class="code-comment"># 2age = 25        # Commence par un chiffre</span>
+<span class="code-comment"># mon-nom = "Bob"  # Contient un tiret</span>
+<span class="code-comment"># if = 10          # Mot-clé réservé</span></code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Les types de données de base</h3>
+
+                            <h4>1. Entiers (int)</h4>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code>age = <span class="code-number">25</span>
+temperature = <span class="code-number">-5</span>
+grand_nombre = <span class="code-number">1_000_000</span>  <span class="code-comment"># Underscore pour lisibilité</span>
+
+<span class="code-builtin">print</span>(<span class="code-builtin">type</span>(age))  <span class="code-comment"># &lt;class 'int'&gt;</span></code></pre>
+                                </div>
+                            </div>
+
+                            <h4>2. Nombres à virgule flottante (float)</h4>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code>pi = <span class="code-number">3.14159</span>
+prix = <span class="code-number">19.99</span>
+scientifique = <span class="code-number">2.5e6</span>  <span class="code-comment"># 2.5 × 10⁶ = 2500000.0</span>
+
+<span class="code-builtin">print</span>(<span class="code-builtin">type</span>(pi))  <span class="code-comment"># &lt;class 'float'&gt;</span></code></pre>
+                                </div>
+                            </div>
+
+                            <h4>3. Chaînes de caractères (str)</h4>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-comment"># Guillemets simples ou doubles</span>
+nom = <span class="code-string">"Alice"</span>
+message = <span class="code-string">'Bonjour le monde!'</span>
+
+<span class="code-comment"># Chaînes multilignes</span>
+texte = <span class="code-string">"""Ceci est
+un texte
+sur plusieurs lignes"""</span>
+
+<span class="code-comment"># Concaténation</span>
+prenom = <span class="code-string">"Jean"</span>
+nom = <span class="code-string">"Dupont"</span>
+nom_complet = prenom + <span class="code-string">" "</span> + nom  <span class="code-comment"># "Jean Dupont"</span>
+
+<span class="code-comment"># f-strings (formatage moderne)</span>
+age = <span class="code-number">30</span>
+presentation = <span class="code-string">f"Je m'appelle {prenom} et j'ai {age} ans"</span>
+<span class="code-builtin">print</span>(presentation)</code></pre>
+                                </div>
+                            </div>
+
+                            <h4>4. Booléens (bool)</h4>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code>est_majeur = <span class="code-keyword">True</span>
+est_connecte = <span class="code-keyword">False</span>
+
+<span class="code-comment"># Résultat de comparaisons</span>
+resultat = <span class="code-number">10</span> > <span class="code-number">5</span>  <span class="code-comment"># True</span>
+egal = <span class="code-number">5</span> == <span class="code-number">5</span>     <span class="code-comment"># True</span>
+
+<span class="code-builtin">print</span>(<span class="code-builtin">type</span>(est_majeur))  <span class="code-comment"># &lt;class 'bool'&gt;</span></code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Conversion de types</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-comment"># String vers int</span>
+age_str = <span class="code-string">"25"</span>
+age_int = <span class="code-builtin">int</span>(age_str)  <span class="code-comment"># 25</span>
+
+<span class="code-comment"># Int vers string</span>
+nombre = <span class="code-number">42</span>
+texte = <span class="code-builtin">str</span>(nombre)  <span class="code-comment"># "42"</span>
+
+<span class="code-comment"># Int vers float</span>
+entier = <span class="code-number">10</span>
+flottant = <span class="code-builtin">float</span>(entier)  <span class="code-comment"># 10.0</span>
+
+<span class="code-comment"># Float vers int (troncature)</span>
+decimal = <span class="code-number">3.7</span>
+entier = <span class="code-builtin">int</span>(decimal)  <span class="code-comment"># 3 (pas d'arrondi)</span></code></pre>
+                                </div>
+                            </div>
+
+                            <div class="info-box info-box--warning">
+                                <div class="info-box__title">⚠️ Attention</div>
+                                <div class="info-box__content">
+                                    La fonction <code>input()</code> retourne toujours une chaîne de caractères. 
+                                    N'oubliez pas de convertir si vous avez besoin d'un nombre :
+                                    <code>age = int(input("Votre âge : "))</code>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Chapter 5: Operators -->
+                    <article class="chapter" id="chapter-5">
+                        <header class="chapter__header">
+                            <span class="chapter__number">Chapitre 5</span>
+                            <h2 class="chapter__title">Les Opérateurs</h2>
+                        </header>
+                        <div class="chapter__content">
+                            <h3>Opérateurs arithmétiques</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code>a = <span class="code-number">10</span>
+b = <span class="code-number">3</span>
+
+<span class="code-builtin">print</span>(a + b)   <span class="code-comment"># Addition : 13</span>
+<span class="code-builtin">print</span>(a - b)   <span class="code-comment"># Soustraction : 7</span>
+<span class="code-builtin">print</span>(a * b)   <span class="code-comment"># Multiplication : 30</span>
+<span class="code-builtin">print</span>(a / b)   <span class="code-comment"># Division : 3.333...</span>
+<span class="code-builtin">print</span>(a // b)  <span class="code-comment"># Division entière : 3</span>
+<span class="code-builtin">print</span>(a % b)   <span class="code-comment"># Modulo (reste) : 1</span>
+<span class="code-builtin">print</span>(a ** b)  <span class="code-comment"># Puissance : 1000</span></code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Opérateurs de comparaison</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code>x = <span class="code-number">5</span>
+y = <span class="code-number">10</span>
+
+<span class="code-builtin">print</span>(x == y)  <span class="code-comment"># Égal : False</span>
+<span class="code-builtin">print</span>(x != y)  <span class="code-comment"># Différent : True</span>
+<span class="code-builtin">print</span>(x < y)   <span class="code-comment"># Inférieur : True</span>
+<span class="code-builtin">print</span>(x > y)   <span class="code-comment"># Supérieur : False</span>
+<span class="code-builtin">print</span>(x <= y)  <span class="code-comment"># Inférieur ou égal : True</span>
+<span class="code-builtin">print</span>(x >= y)  <span class="code-comment"># Supérieur ou égal : False</span></code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Opérateurs logiques</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code>a = <span class="code-keyword">True</span>
+b = <span class="code-keyword">False</span>
+
+<span class="code-builtin">print</span>(a <span class="code-keyword">and</span> b)  <span class="code-comment"># ET logique : False</span>
+<span class="code-builtin">print</span>(a <span class="code-keyword">or</span> b)   <span class="code-comment"># OU logique : True</span>
+<span class="code-builtin">print</span>(<span class="code-keyword">not</span> a)    <span class="code-comment"># NON logique : False</span>
+
+<span class="code-comment"># Exemple pratique</span>
+age = <span class="code-number">25</span>
+a_permis = <span class="code-keyword">True</span>
+
+peut_conduire = age >= <span class="code-number">18</span> <span class="code-keyword">and</span> a_permis
+<span class="code-builtin">print</span>(peut_conduire)  <span class="code-comment"># True</span></code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Opérateurs d'affectation</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code>x = <span class="code-number">10</span>
+
+x += <span class="code-number">5</span>   <span class="code-comment"># x = x + 5  → 15</span>
+x -= <span class="code-number">3</span>   <span class="code-comment"># x = x - 3  → 12</span>
+x *= <span class="code-number">2</span>   <span class="code-comment"># x = x * 2  → 24</span>
+x /= <span class="code-number">4</span>   <span class="code-comment"># x = x / 4  → 6.0</span>
+x //= <span class="code-number">2</span>  <span class="code-comment"># x = x // 2 → 3.0</span>
+x **= <span class="code-number">2</span>  <span class="code-comment"># x = x ** 2 → 9.0</span></code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Opérateurs d'appartenance</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code>fruits = [<span class="code-string">"pomme"</span>, <span class="code-string">"banane"</span>, <span class="code-string">"orange"</span>]
+
+<span class="code-builtin">print</span>(<span class="code-string">"pomme"</span> <span class="code-keyword">in</span> fruits)      <span class="code-comment"># True</span>
+<span class="code-builtin">print</span>(<span class="code-string">"fraise"</span> <span class="code-keyword">in</span> fruits)     <span class="code-comment"># False</span>
+<span class="code-builtin">print</span>(<span class="code-string">"kiwi"</span> <span class="code-keyword">not in</span> fruits)  <span class="code-comment"># True</span>
+
+<span class="code-comment"># Fonctionne aussi avec les strings</span>
+texte = <span class="code-string">"Bonjour le monde"</span>
+<span class="code-builtin">print</span>(<span class="code-string">"jour"</span> <span class="code-keyword">in</span> texte)  <span class="code-comment"># True</span></code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Chapter 6: Conditions -->
+                    <article class="chapter" id="chapter-6">
+                        <header class="chapter__header">
+                            <span class="chapter__number">Chapitre 6</span>
+                            <h2 class="chapter__title">Les Conditions</h2>
+                        </header>
+                        <div class="chapter__content">
+                            <h3>Structure if / elif / else</h3>
+                            <p>
+                                Les conditions permettent d'exécuter du code différent selon certaines situations.
+                                Python utilise l'<strong>indentation</strong> (4 espaces) pour délimiter les blocs de code.
+                            </p>
+
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code>age = <span class="code-number">18</span>
+
+<span class="code-keyword">if</span> age >= <span class="code-number">18</span>:
+    <span class="code-builtin">print</span>(<span class="code-string">"Vous êtes majeur"</span>)
+<span class="code-keyword">else</span>:
+    <span class="code-builtin">print</span>(<span class="code-string">"Vous êtes mineur"</span>)</code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Conditions multiples avec elif</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code>note = <span class="code-number">75</span>
+
+<span class="code-keyword">if</span> note >= <span class="code-number">90</span>:
+    <span class="code-builtin">print</span>(<span class="code-string">"Excellent !"</span>)
+<span class="code-keyword">elif</span> note >= <span class="code-number">70</span>:
+    <span class="code-builtin">print</span>(<span class="code-string">"Bien"</span>)
+<span class="code-keyword">elif</span> note >= <span class="code-number">50</span>:
+    <span class="code-builtin">print</span>(<span class="code-string">"Passable"</span>)
+<span class="code-keyword">else</span>:
+    <span class="code-builtin">print</span>(<span class="code-string">"Insuffisant"</span>)</code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Conditions combinées</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code>age = <span class="code-number">25</span>
+revenus = <span class="code-number">35000</span>
+
+<span class="code-comment"># Avec AND</span>
+<span class="code-keyword">if</span> age >= <span class="code-number">18</span> <span class="code-keyword">and</span> revenus >= <span class="code-number">30000</span>:
+    <span class="code-builtin">print</span>(<span class="code-string">"Éligible au crédit"</span>)
+
+<span class="code-comment"># Avec OR</span>
+jour = <span class="code-string">"samedi"</span>
+<span class="code-keyword">if</span> jour == <span class="code-string">"samedi"</span> <span class="code-keyword">or</span> jour == <span class="code-string">"dimanche"</span>:
+    <span class="code-builtin">print</span>(<span class="code-string">"C'est le week-end !"</span>)
+
+<span class="code-comment"># Avec NOT</span>
+est_ferme = <span class="code-keyword">False</span>
+<span class="code-keyword">if</span> <span class="code-keyword">not</span> est_ferme:
+    <span class="code-builtin">print</span>(<span class="code-string">"Le magasin est ouvert"</span>)</code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Opérateur ternaire</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code>age = <span class="code-number">20</span>
+
+<span class="code-comment"># Syntaxe classique</span>
+<span class="code-keyword">if</span> age >= <span class="code-number">18</span>:
+    statut = <span class="code-string">"majeur"</span>
+<span class="code-keyword">else</span>:
+    statut = <span class="code-string">"mineur"</span>
+
+<span class="code-comment"># Opérateur ternaire (même résultat en une ligne)</span>
+statut = <span class="code-string">"majeur"</span> <span class="code-keyword">if</span> age >= <span class="code-number">18</span> <span class="code-keyword">else</span> <span class="code-string">"mineur"</span></code></pre>
+                                </div>
+                            </div>
+
+                            <div class="info-box info-box--warning">
+                                <div class="info-box__title">⚠️ Important</div>
+                                <div class="info-box__content">
+                                    L'indentation en Python n'est pas optionnelle ! Elle définit les blocs de code.
+                                    Utilisez toujours 4 espaces (ou un Tab configuré sur 4 espaces).
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Chapter 7: Loops -->
+                    <article class="chapter" id="chapter-7">
+                        <header class="chapter__header">
+                            <span class="chapter__number">Chapitre 7</span>
+                            <h2 class="chapter__title">Les Boucles</h2>
+                        </header>
+                        <div class="chapter__content">
+                            <h3>La boucle for</h3>
+                            <p>La boucle <code>for</code> permet d'itérer sur une séquence (liste, chaîne, range, etc.).</p>
+
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-comment"># Itérer sur une liste</span>
+fruits = [<span class="code-string">"pomme"</span>, <span class="code-string">"banane"</span>, <span class="code-string">"orange"</span>]
+<span class="code-keyword">for</span> fruit <span class="code-keyword">in</span> fruits:
+    <span class="code-builtin">print</span>(fruit)
+
+<span class="code-comment"># Utiliser range()</span>
+<span class="code-keyword">for</span> i <span class="code-keyword">in</span> <span class="code-builtin">range</span>(<span class="code-number">5</span>):
+    <span class="code-builtin">print</span>(i)  <span class="code-comment"># 0, 1, 2, 3, 4</span>
+
+<span class="code-comment"># range() avec début et fin</span>
+<span class="code-keyword">for</span> i <span class="code-keyword">in</span> <span class="code-builtin">range</span>(<span class="code-number">1</span>, <span class="code-number">6</span>):
+    <span class="code-builtin">print</span>(i)  <span class="code-comment"># 1, 2, 3, 4, 5</span>
+
+<span class="code-comment"># range() avec pas</span>
+<span class="code-keyword">for</span> i <span class="code-keyword">in</span> <span class="code-builtin">range</span>(<span class="code-number">0</span>, <span class="code-number">10</span>, <span class="code-number">2</span>):
+    <span class="code-builtin">print</span>(i)  <span class="code-comment"># 0, 2, 4, 6, 8</span>
+
+<span class="code-comment"># Itérer sur une chaîne</span>
+<span class="code-keyword">for</span> lettre <span class="code-keyword">in</span> <span class="code-string">"Python"</span>:
+    <span class="code-builtin">print</span>(lettre)</code></pre>
+                                </div>
+                            </div>
+
+                            <h3>La boucle while</h3>
+                            <p>La boucle <code>while</code> continue tant qu'une condition est vraie.</p>
+
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-comment"># Compteur</span>
+compteur = <span class="code-number">0</span>
+<span class="code-keyword">while</span> compteur < <span class="code-number">5</span>:
+    <span class="code-builtin">print</span>(compteur)
+    compteur += <span class="code-number">1</span>
+
+<span class="code-comment"># Menu interactif</span>
+choix = <span class="code-string">""</span>
+<span class="code-keyword">while</span> choix != <span class="code-string">"q"</span>:
+    <span class="code-builtin">print</span>(<span class="code-string">"Menu: (a)fficher, (q)uitter"</span>)
+    choix = <span class="code-builtin">input</span>(<span class="code-string">"Votre choix : "</span>)</code></pre>
+                                </div>
+                            </div>
+
+                            <h3>break et continue</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-comment"># break : sort de la boucle</span>
+<span class="code-keyword">for</span> i <span class="code-keyword">in</span> <span class="code-builtin">range</span>(<span class="code-number">10</span>):
+    <span class="code-keyword">if</span> i == <span class="code-number">5</span>:
+        <span class="code-keyword">break</span>
+    <span class="code-builtin">print</span>(i)  <span class="code-comment"># 0, 1, 2, 3, 4</span>
+
+<span class="code-comment"># continue : passe à l'itération suivante</span>
+<span class="code-keyword">for</span> i <span class="code-keyword">in</span> <span class="code-builtin">range</span>(<span class="code-number">5</span>):
+    <span class="code-keyword">if</span> i == <span class="code-number">2</span>:
+        <span class="code-keyword">continue</span>
+    <span class="code-builtin">print</span>(i)  <span class="code-comment"># 0, 1, 3, 4 (le 2 est sauté)</span></code></pre>
+                                </div>
+                            </div>
+
+                            <h3>enumerate() et zip()</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-comment"># enumerate() : obtenir l'index et la valeur</span>
+fruits = [<span class="code-string">"pomme"</span>, <span class="code-string">"banane"</span>, <span class="code-string">"orange"</span>]
+<span class="code-keyword">for</span> index, fruit <span class="code-keyword">in</span> <span class="code-builtin">enumerate</span>(fruits):
+    <span class="code-builtin">print</span>(<span class="code-string">f"{index}: {fruit}"</span>)
+
+<span class="code-comment"># zip() : parcourir plusieurs listes en parallèle</span>
+noms = [<span class="code-string">"Alice"</span>, <span class="code-string">"Bob"</span>, <span class="code-string">"Charlie"</span>]
+ages = [<span class="code-number">25</span>, <span class="code-number">30</span>, <span class="code-number">35</span>]
+<span class="code-keyword">for</span> nom, age <span class="code-keyword">in</span> <span class="code-builtin">zip</span>(noms, ages):
+    <span class="code-builtin">print</span>(<span class="code-string">f"{nom} a {age} ans"</span>)</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Chapter 8: Functions -->
+                    <article class="chapter" id="chapter-8">
+                        <header class="chapter__header">
+                            <span class="chapter__number">Chapitre 8</span>
+                            <h2 class="chapter__title">Les Fonctions</h2>
+                        </header>
+                        <div class="chapter__content">
+                            <h3>Définir une fonction</h3>
+                            <p>
+                                Une fonction est un bloc de code réutilisable qui effectue une tâche spécifique.
+                            </p>
+
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-comment"># Fonction simple</span>
+<span class="code-keyword">def</span> <span class="code-function">dire_bonjour</span>():
+    <span class="code-builtin">print</span>(<span class="code-string">"Bonjour !"</span>)
+
+<span class="code-comment"># Appel de la fonction</span>
+dire_bonjour()  <span class="code-comment"># Affiche: Bonjour !</span></code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Paramètres et arguments</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-comment"># Fonction avec paramètres</span>
+<span class="code-keyword">def</span> <span class="code-function">saluer</span>(nom):
+    <span class="code-builtin">print</span>(<span class="code-string">f"Bonjour, {nom} !"</span>)
+
+saluer(<span class="code-string">"Alice"</span>)  <span class="code-comment"># Bonjour, Alice !</span>
+
+<span class="code-comment"># Plusieurs paramètres</span>
+<span class="code-keyword">def</span> <span class="code-function">presenter</span>(prenom, age, ville):
+    <span class="code-builtin">print</span>(<span class="code-string">f"{prenom}, {age} ans, habite à {ville}"</span>)
+
+presenter(<span class="code-string">"Bob"</span>, <span class="code-number">30</span>, <span class="code-string">"Paris"</span>)
+
+<span class="code-comment"># Paramètres par défaut</span>
+<span class="code-keyword">def</span> <span class="code-function">saluer_v2</span>(nom, message=<span class="code-string">"Bonjour"</span>):
+    <span class="code-builtin">print</span>(<span class="code-string">f"{message}, {nom} !"</span>)
+
+saluer_v2(<span class="code-string">"Alice"</span>)             <span class="code-comment"># Bonjour, Alice !</span>
+saluer_v2(<span class="code-string">"Bob"</span>, <span class="code-string">"Salut"</span>)      <span class="code-comment"># Salut, Bob !</span></code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Retourner une valeur</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-comment"># Fonction avec return</span>
+<span class="code-keyword">def</span> <span class="code-function">additionner</span>(a, b):
+    <span class="code-keyword">return</span> a + b
+
+resultat = additionner(<span class="code-number">5</span>, <span class="code-number">3</span>)
+<span class="code-builtin">print</span>(resultat)  <span class="code-comment"># 8</span>
+
+<span class="code-comment"># Retourner plusieurs valeurs</span>
+<span class="code-keyword">def</span> <span class="code-function">operations</span>(a, b):
+    somme = a + b
+    difference = a - b
+    produit = a * b
+    <span class="code-keyword">return</span> somme, difference, produit
+
+s, d, p = operations(<span class="code-number">10</span>, <span class="code-number">3</span>)
+<span class="code-builtin">print</span>(s, d, p)  <span class="code-comment"># 13 7 30</span></code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Arguments nommés</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">def</span> <span class="code-function">creer_profil</span>(nom, age, ville):
+    <span class="code-keyword">return</span> <span class="code-string">f"{nom}, {age} ans, {ville}"</span>
+
+<span class="code-comment"># Arguments positionnels</span>
+profil1 = creer_profil(<span class="code-string">"Alice"</span>, <span class="code-number">25</span>, <span class="code-string">"Paris"</span>)
+
+<span class="code-comment"># Arguments nommés (ordre flexible)</span>
+profil2 = creer_profil(ville=<span class="code-string">"Lyon"</span>, nom=<span class="code-string">"Bob"</span>, age=<span class="code-number">30</span>)
+
+<span class="code-comment"># Mélange (positionnels d'abord)</span>
+profil3 = creer_profil(<span class="code-string">"Charlie"</span>, ville=<span class="code-string">"Marseille"</span>, age=<span class="code-number">35</span>)</code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Docstrings</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">def</span> <span class="code-function">calculer_moyenne</span>(nombres):
+    <span class="code-string">"""
+    Calcule la moyenne d'une liste de nombres.
+    
+    Args:
+        nombres: Liste de nombres (int ou float)
+    
+    Returns:
+        La moyenne des nombres (float)
+    """</span>
+    <span class="code-keyword">return</span> <span class="code-builtin">sum</span>(nombres) / <span class="code-builtin">len</span>(nombres)
+
+<span class="code-comment"># Accéder à la documentation</span>
+<span class="code-builtin">print</span>(calculer_moyenne.__doc__)
+<span class="code-builtin">help</span>(calculer_moyenne)</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Chapter 9: Lists -->
+                    <article class="chapter" id="chapter-9">
+                        <header class="chapter__header">
+                            <span class="chapter__number">Chapitre 9</span>
+                            <h2 class="chapter__title">Les Listes</h2>
+                        </header>
+                        <div class="chapter__content">
+                            <h3>Créer une liste</h3>
+                            <p>
+                                Les listes sont des collections ordonnées et modifiables qui peuvent contenir 
+                                des éléments de types différents.
+                            </p>
+
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-comment"># Créer une liste</span>
+fruits = [<span class="code-string">"pomme"</span>, <span class="code-string">"banane"</span>, <span class="code-string">"orange"</span>]
+nombres = [<span class="code-number">1</span>, <span class="code-number">2</span>, <span class="code-number">3</span>, <span class="code-number">4</span>, <span class="code-number">5</span>]
+mixte = [<span class="code-string">"Alice"</span>, <span class="code-number">25</span>, <span class="code-keyword">True</span>, <span class="code-number">3.14</span>]
+vide = []
+
+<span class="code-comment"># Accéder aux éléments (index commence à 0)</span>
+<span class="code-builtin">print</span>(fruits[<span class="code-number">0</span>])   <span class="code-comment"># pomme</span>
+<span class="code-builtin">print</span>(fruits[<span class="code-number">-1</span>])  <span class="code-comment"># orange (dernier élément)</span>
+
+<span class="code-comment"># Longueur d'une liste</span>
+<span class="code-builtin">print</span>(<span class="code-builtin">len</span>(fruits))  <span class="code-comment"># 3</span></code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Modifier une liste</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code>fruits = [<span class="code-string">"pomme"</span>, <span class="code-string">"banane"</span>]
+
+<span class="code-comment"># Ajouter un élément à la fin</span>
+fruits.append(<span class="code-string">"orange"</span>)  <span class="code-comment"># ["pomme", "banane", "orange"]</span>
+
+<span class="code-comment"># Insérer à une position</span>
+fruits.insert(<span class="code-number">1</span>, <span class="code-string">"fraise"</span>)  <span class="code-comment"># ["pomme", "fraise", "banane", "orange"]</span>
+
+<span class="code-comment"># Modifier un élément</span>
+fruits[<span class="code-number">0</span>] = <span class="code-string">"poire"</span>  <span class="code-comment"># ["poire", "fraise", "banane", "orange"]</span>
+
+<span class="code-comment"># Supprimer par valeur</span>
+fruits.remove(<span class="code-string">"fraise"</span>)
+
+<span class="code-comment"># Supprimer par index</span>
+<span class="code-keyword">del</span> fruits[<span class="code-number">0</span>]
+
+<span class="code-comment"># Supprimer et récupérer le dernier</span>
+dernier = fruits.pop()
+
+<span class="code-comment"># Vider la liste</span>
+fruits.clear()</code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Slicing (découpage)</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code>nombres = [<span class="code-number">0</span>, <span class="code-number">1</span>, <span class="code-number">2</span>, <span class="code-number">3</span>, <span class="code-number">4</span>, <span class="code-number">5</span>, <span class="code-number">6</span>, <span class="code-number">7</span>, <span class="code-number">8</span>, <span class="code-number">9</span>]
+
+<span class="code-builtin">print</span>(nombres[<span class="code-number">2</span>:<span class="code-number">5</span>])    <span class="code-comment"># [2, 3, 4]</span>
+<span class="code-builtin">print</span>(nombres[:<span class="code-number">4</span>])     <span class="code-comment"># [0, 1, 2, 3]</span>
+<span class="code-builtin">print</span>(nombres[<span class="code-number">6</span>:])     <span class="code-comment"># [6, 7, 8, 9]</span>
+<span class="code-builtin">print</span>(nombres[::<span class="code-number">2</span>])    <span class="code-comment"># [0, 2, 4, 6, 8] (un sur deux)</span>
+<span class="code-builtin">print</span>(nombres[::-<span class="code-number">1</span>])   <span class="code-comment"># [9, 8, 7, 6, 5, 4, 3, 2, 1, 0] (inversé)</span></code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Méthodes utiles</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code>nombres = [<span class="code-number">3</span>, <span class="code-number">1</span>, <span class="code-number">4</span>, <span class="code-number">1</span>, <span class="code-number">5</span>, <span class="code-number">9</span>, <span class="code-number">2</span>, <span class="code-number">6</span>]
+
+<span class="code-comment"># Trier</span>
+nombres.sort()              <span class="code-comment"># Modifie la liste</span>
+triee = <span class="code-builtin">sorted</span>(nombres)    <span class="code-comment"># Retourne une nouvelle liste</span>
+
+<span class="code-comment"># Inverser</span>
+nombres.reverse()
+
+<span class="code-comment"># Compter les occurrences</span>
+<span class="code-builtin">print</span>(nombres.count(<span class="code-number">1</span>))  <span class="code-comment"># 2</span>
+
+<span class="code-comment"># Trouver l'index</span>
+<span class="code-builtin">print</span>(nombres.index(<span class="code-number">5</span>))  <span class="code-comment"># Position de 5</span>
+
+<span class="code-comment"># Copier une liste</span>
+copie = nombres.copy()
+<span class="code-comment"># ou</span>
+copie = nombres[:]
+
+<span class="code-comment"># Min, max, sum</span>
+<span class="code-builtin">print</span>(<span class="code-builtin">min</span>(nombres))  <span class="code-comment"># Plus petit</span>
+<span class="code-builtin">print</span>(<span class="code-builtin">max</span>(nombres))  <span class="code-comment"># Plus grand</span>
+<span class="code-builtin">print</span>(<span class="code-builtin">sum</span>(nombres))  <span class="code-comment"># Somme</span></code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Chapter 10: Tuples -->
+                    <article class="chapter" id="chapter-10">
+                        <header class="chapter__header">
+                            <span class="chapter__number">Chapitre 10</span>
+                            <h2 class="chapter__title">Les Tuples</h2>
+                        </header>
+                        <div class="chapter__content">
+                            <h3>Qu'est-ce qu'un tuple ?</h3>
+                            <p>
+                                Un tuple est similaire à une liste, mais il est <strong>immuable</strong> 
+                                (on ne peut pas le modifier après sa création).
+                            </p>
+
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-comment"># Créer un tuple</span>
+coordonnees = (<span class="code-number">48.8566</span>, <span class="code-number">2.3522</span>)  <span class="code-comment"># Paris</span>
+couleurs = (<span class="code-string">"rouge"</span>, <span class="code-string">"vert"</span>, <span class="code-string">"bleu"</span>)
+singleton = (<span class="code-number">42</span>,)  <span class="code-comment"># Tuple d'un seul élément (virgule obligatoire)</span>
+
+<span class="code-comment"># Accéder aux éléments</span>
+<span class="code-builtin">print</span>(coordonnees[<span class="code-number">0</span>])  <span class="code-comment"># 48.8566</span>
+<span class="code-builtin">print</span>(coordonnees[<span class="code-number">1</span>])  <span class="code-comment"># 2.3522</span>
+
+<span class="code-comment"># Impossible de modifier</span>
+<span class="code-comment"># coordonnees[0] = 45.0  # ❌ TypeError</span></code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Unpacking (déballage)</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-comment"># Déballage de tuple</span>
+point = (<span class="code-number">10</span>, <span class="code-number">20</span>, <span class="code-number">30</span>)
+x, y, z = point
+<span class="code-builtin">print</span>(x, y, z)  <span class="code-comment"># 10 20 30</span>
+
+<span class="code-comment"># Échanger des variables</span>
+a = <span class="code-number">5</span>
+b = <span class="code-number">10</span>
+a, b = b, a  <span class="code-comment"># Maintenant a=10, b=5</span>
+
+<span class="code-comment"># Ignorer des valeurs</span>
+nom, _, age = (<span class="code-string">"Alice"</span>, <span class="code-string">"Dupont"</span>, <span class="code-number">25</span>)
+<span class="code-builtin">print</span>(nom, age)  <span class="code-comment"># Alice 25</span></code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Quand utiliser un tuple ?</h3>
+                            <ul>
+                                <li>Données qui ne doivent pas changer (coordonnées, dates, etc.)</li>
+                                <li>Retour de plusieurs valeurs d'une fonction</li>
+                                <li>Clés de dictionnaire (les listes ne peuvent pas être des clés)</li>
+                                <li>Performance légèrement meilleure que les listes</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <!-- Chapter 11: Dictionaries -->
+                    <article class="chapter" id="chapter-11">
+                        <header class="chapter__header">
+                            <span class="chapter__number">Chapitre 11</span>
+                            <h2 class="chapter__title">Les Dictionnaires</h2>
+                        </header>
+                        <div class="chapter__content">
+                            <h3>Créer un dictionnaire</h3>
+                            <p>
+                                Un dictionnaire stocke des paires clé-valeur. 
+                                Chaque clé est unique et permet d'accéder rapidement à sa valeur.
+                            </p>
+
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-comment"># Créer un dictionnaire</span>
+personne = {
+    <span class="code-string">"nom"</span>: <span class="code-string">"Alice"</span>,
+    <span class="code-string">"age"</span>: <span class="code-number">25</span>,
+    <span class="code-string">"ville"</span>: <span class="code-string">"Paris"</span>
+}
+
+<span class="code-comment"># Accéder aux valeurs</span>
+<span class="code-builtin">print</span>(personne[<span class="code-string">"nom"</span>])       <span class="code-comment"># Alice</span>
+<span class="code-builtin">print</span>(personne.get(<span class="code-string">"age"</span>))   <span class="code-comment"># 25</span>
+<span class="code-builtin">print</span>(personne.get(<span class="code-string">"email"</span>, <span class="code-string">"Non défini"</span>))  <span class="code-comment"># Valeur par défaut</span></code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Modifier un dictionnaire</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code>personne = {<span class="code-string">"nom"</span>: <span class="code-string">"Alice"</span>, <span class="code-string">"age"</span>: <span class="code-number">25</span>}
+
+<span class="code-comment"># Ajouter ou modifier</span>
+personne[<span class="code-string">"email"</span>] = <span class="code-string">"alice@mail.com"</span>
+personne[<span class="code-string">"age"</span>] = <span class="code-number">26</span>
+
+<span class="code-comment"># Supprimer</span>
+<span class="code-keyword">del</span> personne[<span class="code-string">"email"</span>]
+age = personne.pop(<span class="code-string">"age"</span>)  <span class="code-comment"># Supprime et retourne la valeur</span>
+
+<span class="code-comment"># Mettre à jour avec un autre dictionnaire</span>
+personne.update({<span class="code-string">"age"</span>: <span class="code-number">27</span>, <span class="code-string">"ville"</span>: <span class="code-string">"Lyon"</span>})</code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Parcourir un dictionnaire</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code>personne = {<span class="code-string">"nom"</span>: <span class="code-string">"Alice"</span>, <span class="code-string">"age"</span>: <span class="code-number">25</span>, <span class="code-string">"ville"</span>: <span class="code-string">"Paris"</span>}
+
+<span class="code-comment"># Parcourir les clés</span>
+<span class="code-keyword">for</span> cle <span class="code-keyword">in</span> personne:
+    <span class="code-builtin">print</span>(cle)
+
+<span class="code-comment"># Parcourir les valeurs</span>
+<span class="code-keyword">for</span> valeur <span class="code-keyword">in</span> personne.values():
+    <span class="code-builtin">print</span>(valeur)
+
+<span class="code-comment"># Parcourir clés et valeurs</span>
+<span class="code-keyword">for</span> cle, valeur <span class="code-keyword">in</span> personne.items():
+    <span class="code-builtin">print</span>(<span class="code-string">f"{cle}: {valeur}"</span>)</code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Dictionnaires imbriqués</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code>utilisateurs = {
+    <span class="code-string">"alice"</span>: {
+        <span class="code-string">"age"</span>: <span class="code-number">25</span>,
+        <span class="code-string">"email"</span>: <span class="code-string">"alice@mail.com"</span>
+    },
+    <span class="code-string">"bob"</span>: {
+        <span class="code-string">"age"</span>: <span class="code-number">30</span>,
+        <span class="code-string">"email"</span>: <span class="code-string">"bob@mail.com"</span>
+    }
+}
+
+<span class="code-comment"># Accéder aux données imbriquées</span>
+<span class="code-builtin">print</span>(utilisateurs[<span class="code-string">"alice"</span>][<span class="code-string">"email"</span>])  <span class="code-comment"># alice@mail.com</span></code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Chapter 12: Sets -->
+                    <article class="chapter" id="chapter-12">
+                        <header class="chapter__header">
+                            <span class="chapter__number">Chapitre 12</span>
+                            <h2 class="chapter__title">Les Ensembles (Sets)</h2>
+                        </header>
+                        <div class="chapter__content">
+                            <h3>Qu'est-ce qu'un ensemble ?</h3>
+                            <p>
+                                Un ensemble est une collection <strong>non ordonnée</strong> d'éléments 
+                                <strong>uniques</strong>. Idéal pour éliminer les doublons et effectuer 
+                                des opérations mathématiques sur les ensembles.
+                            </p>
+
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-comment"># Créer un ensemble</span>
+fruits = {<span class="code-string">"pomme"</span>, <span class="code-string">"banane"</span>, <span class="code-string">"orange"</span>}
+nombres = <span class="code-builtin">set</span>([<span class="code-number">1</span>, <span class="code-number">2</span>, <span class="code-number">2</span>, <span class="code-number">3</span>, <span class="code-number">3</span>, <span class="code-number">3</span>])  <span class="code-comment"># {1, 2, 3}</span>
+
+<span class="code-comment"># Ajouter et supprimer</span>
+fruits.add(<span class="code-string">"fraise"</span>)
+fruits.remove(<span class="code-string">"banane"</span>)
+fruits.discard(<span class="code-string">"kiwi"</span>)  <span class="code-comment"># Pas d'erreur si absent</span>
+
+<span class="code-comment"># Vérifier l'appartenance</span>
+<span class="code-builtin">print</span>(<span class="code-string">"pomme"</span> <span class="code-keyword">in</span> fruits)  <span class="code-comment"># True</span></code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Opérations sur les ensembles</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code>a = {<span class="code-number">1</span>, <span class="code-number">2</span>, <span class="code-number">3</span>, <span class="code-number">4</span>}
+b = {<span class="code-number">3</span>, <span class="code-number">4</span>, <span class="code-number">5</span>, <span class="code-number">6</span>}
+
+<span class="code-comment"># Union (tous les éléments)</span>
+<span class="code-builtin">print</span>(a | b)  <span class="code-comment"># {1, 2, 3, 4, 5, 6}</span>
+<span class="code-builtin">print</span>(a.union(b))
+
+<span class="code-comment"># Intersection (éléments communs)</span>
+<span class="code-builtin">print</span>(a & b)  <span class="code-comment"># {3, 4}</span>
+<span class="code-builtin">print</span>(a.intersection(b))
+
+<span class="code-comment"># Différence (dans a mais pas dans b)</span>
+<span class="code-builtin">print</span>(a - b)  <span class="code-comment"># {1, 2}</span>
+<span class="code-builtin">print</span>(a.difference(b))
+
+<span class="code-comment"># Différence symétrique (pas dans les deux)</span>
+<span class="code-builtin">print</span>(a ^ b)  <span class="code-comment"># {1, 2, 5, 6}</span></code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Cas d'utilisation</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-comment"># Éliminer les doublons d'une liste</span>
+liste_avec_doublons = [<span class="code-number">1</span>, <span class="code-number">2</span>, <span class="code-number">2</span>, <span class="code-number">3</span>, <span class="code-number">3</span>, <span class="code-number">3</span>, <span class="code-number">4</span>]
+liste_unique = <span class="code-builtin">list</span>(<span class="code-builtin">set</span>(liste_avec_doublons))  <span class="code-comment"># [1, 2, 3, 4]</span>
+
+<span class="code-comment"># Vérifier si un utilisateur a les permissions requises</span>
+permissions_utilisateur = {<span class="code-string">"lecture"</span>, <span class="code-string">"ecriture"</span>}
+permissions_requises = {<span class="code-string">"lecture"</span>}
+
+a_acces = permissions_requises.issubset(permissions_utilisateur)
+<span class="code-builtin">print</span>(a_acces)  <span class="code-comment"># True</span></code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Chapter 13: Exceptions -->
+                    <article class="chapter" id="chapter-13">
+                        <header class="chapter__header">
+                            <span class="chapter__number">Chapitre 13</span>
+                            <h2 class="chapter__title">Erreurs et Exceptions</h2>
+                        </header>
+                        <div class="chapter__content">
+                            <h3>Types d'erreurs courantes</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-comment"># SyntaxError - Erreur de syntaxe</span>
+<span class="code-comment"># if True print("test")  # Manque les deux-points</span>
+
+<span class="code-comment"># NameError - Variable non définie</span>
+<span class="code-comment"># print(variable_inexistante)</span>
+
+<span class="code-comment"># TypeError - Type incorrect</span>
+<span class="code-comment"># "text" + 5</span>
+
+<span class="code-comment"># IndexError - Index hors limites</span>
+<span class="code-comment"># liste = [1, 2, 3]</span>
+<span class="code-comment"># print(liste[10])</span>
+
+<span class="code-comment"># KeyError - Clé inexistante dans un dictionnaire</span>
+<span class="code-comment"># dico = {"a": 1}</span>
+<span class="code-comment"># print(dico["b"])</span>
+
+<span class="code-comment"># ZeroDivisionError - Division par zéro</span>
+<span class="code-comment"># 10 / 0</span>
+
+<span class="code-comment"># ValueError - Valeur incorrecte</span>
+<span class="code-comment"># int("abc")</span></code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Gestion des exceptions avec try/except</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-comment"># Structure de base</span>
+<span class="code-keyword">try</span>:
+    resultat = <span class="code-number">10</span> / <span class="code-number">0</span>
+<span class="code-keyword">except</span> ZeroDivisionError:
+    <span class="code-builtin">print</span>(<span class="code-string">"Impossible de diviser par zéro !"</span>)
+
+<span class="code-comment"># Capturer plusieurs types d'erreurs</span>
+<span class="code-keyword">try</span>:
+    nombre = <span class="code-builtin">int</span>(<span class="code-builtin">input</span>(<span class="code-string">"Entrez un nombre : "</span>))
+    resultat = <span class="code-number">100</span> / nombre
+<span class="code-keyword">except</span> ValueError:
+    <span class="code-builtin">print</span>(<span class="code-string">"Ce n'est pas un nombre valide"</span>)
+<span class="code-keyword">except</span> ZeroDivisionError:
+    <span class="code-builtin">print</span>(<span class="code-string">"Vous ne pouvez pas diviser par zéro"</span>)
+
+<span class="code-comment"># Capturer toutes les erreurs (à éviter en général)</span>
+<span class="code-keyword">try</span>:
+    <span class="code-comment"># code risqué</span>
+    <span class="code-keyword">pass</span>
+<span class="code-keyword">except</span> Exception <span class="code-keyword">as</span> e:
+    <span class="code-builtin">print</span>(<span class="code-string">f"Une erreur s'est produite : {e}"</span>)</code></pre>
+                                </div>
+                            </div>
+
+                            <h3>else et finally</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">try</span>:
+    fichier = <span class="code-builtin">open</span>(<span class="code-string">"donnees.txt"</span>, <span class="code-string">"r"</span>)
+    contenu = fichier.read()
+<span class="code-keyword">except</span> FileNotFoundError:
+    <span class="code-builtin">print</span>(<span class="code-string">"Le fichier n'existe pas"</span>)
+<span class="code-keyword">else</span>:
+    <span class="code-comment"># Exécuté si aucune erreur</span>
+    <span class="code-builtin">print</span>(<span class="code-string">"Fichier lu avec succès"</span>)
+<span class="code-keyword">finally</span>:
+    <span class="code-comment"># Toujours exécuté, erreur ou pas</span>
+    <span class="code-builtin">print</span>(<span class="code-string">"Opération terminée"</span>)</code></pre>
+                                </div>
+                            </div>
+
+                            <div class="info-box info-box--tip">
+                                <div class="info-box__title">💡 Conseil</div>
+                                <div class="info-box__content">
+                                    Soyez spécifique dans vos exceptions. Évitez de capturer toutes les erreurs 
+                                    avec <code>except Exception</code> car cela peut masquer des bugs.
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Chapter 14: Exercises -->
+                    <article class="chapter" id="chapter-14">
+                        <header class="chapter__header">
+                            <span class="chapter__number">Chapitre 14</span>
+                            <h2 class="chapter__title">Exercices Pratiques</h2>
+                        </header>
+                        <div class="chapter__content">
+                            <p>
+                                Voici quelques exercices pour mettre en pratique ce que vous avez appris. 
+                                Essayez de les résoudre par vous-même avant de regarder les solutions !
+                            </p>
+
+                            <h3>Exercice 1 : Calculatrice simple</h3>
+                            <p>Créez une calculatrice qui demande deux nombres et une opération (+, -, *, /).</p>
+
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python - Solution</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">def</span> <span class="code-function">calculatrice</span>():
+    num1 = <span class="code-builtin">float</span>(<span class="code-builtin">input</span>(<span class="code-string">"Premier nombre : "</span>))
+    num2 = <span class="code-builtin">float</span>(<span class="code-builtin">input</span>(<span class="code-string">"Deuxième nombre : "</span>))
+    operation = <span class="code-builtin">input</span>(<span class="code-string">"Opération (+, -, *, /) : "</span>)
+    
+    <span class="code-keyword">if</span> operation == <span class="code-string">"+"</span>:
+        resultat = num1 + num2
+    <span class="code-keyword">elif</span> operation == <span class="code-string">"-"</span>:
+        resultat = num1 - num2
+    <span class="code-keyword">elif</span> operation == <span class="code-string">"*"</span>:
+        resultat = num1 * num2
+    <span class="code-keyword">elif</span> operation == <span class="code-string">"/"</span>:
+        <span class="code-keyword">if</span> num2 != <span class="code-number">0</span>:
+            resultat = num1 / num2
+        <span class="code-keyword">else</span>:
+            <span class="code-keyword">return</span> <span class="code-string">"Erreur : division par zéro"</span>
+    <span class="code-keyword">else</span>:
+        <span class="code-keyword">return</span> <span class="code-string">"Opération non valide"</span>
+    
+    <span class="code-keyword">return</span> <span class="code-string">f"Résultat : {resultat}"</span>
+
+<span class="code-builtin">print</span>(calculatrice())</code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Exercice 2 : FizzBuzz</h3>
+                            <p>
+                                Affichez les nombres de 1 à 100. Pour les multiples de 3, affichez "Fizz", 
+                                pour les multiples de 5, affichez "Buzz", et pour les multiples des deux, affichez "FizzBuzz".
+                            </p>
+
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python - Solution</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">for</span> i <span class="code-keyword">in</span> <span class="code-builtin">range</span>(<span class="code-number">1</span>, <span class="code-number">101</span>):
+    <span class="code-keyword">if</span> i % <span class="code-number">3</span> == <span class="code-number">0</span> <span class="code-keyword">and</span> i % <span class="code-number">5</span> == <span class="code-number">0</span>:
+        <span class="code-builtin">print</span>(<span class="code-string">"FizzBuzz"</span>)
+    <span class="code-keyword">elif</span> i % <span class="code-number">3</span> == <span class="code-number">0</span>:
+        <span class="code-builtin">print</span>(<span class="code-string">"Fizz"</span>)
+    <span class="code-keyword">elif</span> i % <span class="code-number">5</span> == <span class="code-number">0</span>:
+        <span class="code-builtin">print</span>(<span class="code-string">"Buzz"</span>)
+    <span class="code-keyword">else</span>:
+        <span class="code-builtin">print</span>(i)</code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Exercice 3 : Gestionnaire de contacts</h3>
+                            <p>Créez un programme qui permet d'ajouter, afficher et rechercher des contacts.</p>
+
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python - Solution</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code>contacts = {}
+
+<span class="code-keyword">def</span> <span class="code-function">ajouter_contact</span>():
+    nom = <span class="code-builtin">input</span>(<span class="code-string">"Nom : "</span>)
+    telephone = <span class="code-builtin">input</span>(<span class="code-string">"Téléphone : "</span>)
+    contacts[nom] = telephone
+    <span class="code-builtin">print</span>(<span class="code-string">f"Contact {nom} ajouté !"</span>)
+
+<span class="code-keyword">def</span> <span class="code-function">afficher_contacts</span>():
+    <span class="code-keyword">if</span> contacts:
+        <span class="code-keyword">for</span> nom, tel <span class="code-keyword">in</span> contacts.items():
+            <span class="code-builtin">print</span>(<span class="code-string">f"{nom}: {tel}"</span>)
+    <span class="code-keyword">else</span>:
+        <span class="code-builtin">print</span>(<span class="code-string">"Aucun contact"</span>)
+
+<span class="code-keyword">def</span> <span class="code-function">rechercher_contact</span>():
+    nom = <span class="code-builtin">input</span>(<span class="code-string">"Nom à rechercher : "</span>)
+    <span class="code-keyword">if</span> nom <span class="code-keyword">in</span> contacts:
+        <span class="code-builtin">print</span>(<span class="code-string">f"{nom}: {contacts[nom]}"</span>)
+    <span class="code-keyword">else</span>:
+        <span class="code-builtin">print</span>(<span class="code-string">"Contact non trouvé"</span>)
+
+<span class="code-comment"># Menu principal</span>
+<span class="code-keyword">while</span> <span class="code-keyword">True</span>:
+    <span class="code-builtin">print</span>(<span class="code-string">"\n1. Ajouter  2. Afficher  3. Rechercher  4. Quitter"</span>)
+    choix = <span class="code-builtin">input</span>(<span class="code-string">"Choix : "</span>)
+    
+    <span class="code-keyword">if</span> choix == <span class="code-string">"1"</span>:
+        ajouter_contact()
+    <span class="code-keyword">elif</span> choix == <span class="code-string">"2"</span>:
+        afficher_contacts()
+    <span class="code-keyword">elif</span> choix == <span class="code-string">"3"</span>:
+        rechercher_contact()
+    <span class="code-keyword">elif</span> choix == <span class="code-string">"4"</span>:
+        <span class="code-builtin">print</span>(<span class="code-string">"Au revoir !"</span>)
+        <span class="code-keyword">break</span></code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Exercice 4 : Deviner le nombre</h3>
+                            <p>Le programme choisit un nombre aléatoire et l'utilisateur doit le deviner.</p>
+
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python - Solution</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">import</span> random
+
+nombre_secret = random.randint(<span class="code-number">1</span>, <span class="code-number">100</span>)
+tentatives = <span class="code-number">0</span>
+
+<span class="code-builtin">print</span>(<span class="code-string">"Devinez le nombre entre 1 et 100 !"</span>)
+
+<span class="code-keyword">while</span> <span class="code-keyword">True</span>:
+    <span class="code-keyword">try</span>:
+        proposition = <span class="code-builtin">int</span>(<span class="code-builtin">input</span>(<span class="code-string">"Votre proposition : "</span>))
+        tentatives += <span class="code-number">1</span>
+        
+        <span class="code-keyword">if</span> proposition < nombre_secret:
+            <span class="code-builtin">print</span>(<span class="code-string">"C'est plus !"</span>)
+        <span class="code-keyword">elif</span> proposition > nombre_secret:
+            <span class="code-builtin">print</span>(<span class="code-string">"C'est moins !"</span>)
+        <span class="code-keyword">else</span>:
+            <span class="code-builtin">print</span>(<span class="code-string">f"Bravo ! Trouvé en {tentatives} tentatives !"</span>)
+            <span class="code-keyword">break</span>
+    <span class="code-keyword">except</span> ValueError:
+        <span class="code-builtin">print</span>(<span class="code-string">"Veuillez entrer un nombre valide"</span>)</code></pre>
+                                </div>
+                            </div>
+
+                            <div class="info-box info-box--note">
+                                <div class="info-box__title">🎯 Félicitations !</div>
+                                <div class="info-box__content">
+                                    Vous avez terminé le niveau Débutant ! Vous maîtrisez maintenant les bases de Python.
+                                    Continuez avec le <a href="intermediate.html">niveau Intermédiaire</a> pour approfondir vos connaissances.
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Navigation -->
+                    <nav class="chapter-nav">
+                        <a href="index.html" class="chapter-nav__link chapter-nav__link--prev">
+                            <svg class="chapter-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M19 12H5M12 19l-7-7 7-7"/>
+                            </svg>
+                            <div>
+                                <span class="chapter-nav__label">Retour</span>
+                                <span class="chapter-nav__title">Accueil</span>
+                            </div>
+                        </a>
+                        <a href="intermediate.html" class="chapter-nav__link chapter-nav__link--next">
+                            <div>
+                                <span class="chapter-nav__label">Suivant</span>
+                                <span class="chapter-nav__title">Niveau Intermédiaire</span>
+                            </div>
+                            <svg class="chapter-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__bottom">
+                <p class="footer__copyright">© 2024 Learn Python. Tous droits réservés.</p>
+                <p class="footer__legal">Site pédagogique fictif – Créé à des fins éducatives.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

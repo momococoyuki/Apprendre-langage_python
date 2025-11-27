@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Niveau Avancé Python - Décorateurs, générateurs, API REST, tests et plus encore.">
+    <title>Niveau Avancé | Learn Python</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="course-page">
+    <div class="progress-bar"><div class="progress-bar__fill"></div></div>
+
+    <header class="header scrolled" id="header">
+        <nav class="nav container">
+            <a href="index.html" class="nav__logo">
+                <span class="logo__icon">🐍</span>
+                <span class="logo__text">Learn<span class="text-accent">Python</span></span>
+            </a>
+            <div class="nav__menu" id="nav-menu">
+                <ul class="nav__list">
+                    <li class="nav__item"><a href="index.html" class="nav__link">Accueil</a></li>
+                    <li class="nav__item"><a href="beginner.html" class="nav__link">🟢 Débutant</a></li>
+                    <li class="nav__item"><a href="intermediate.html" class="nav__link">🟡 Intermédiaire</a></li>
+                    <li class="nav__item"><a href="advanced.html" class="nav__link active">🔵 Avancé</a></li>
+                    <li class="nav__item"><a href="expert.html" class="nav__link">🔴 Expert</a></li>
+                </ul>
+                <button class="nav__close" id="nav-close"><span>&times;</span></button>
+            </div>
+            <button class="nav__toggle" id="nav-toggle"><span class="hamburger"></span></button>
+        </nav>
+    </header>
+
+    <main class="main">
+        <section class="course-hero course-hero--advanced">
+            <div class="course-hero__bg"></div>
+            <div class="container">
+                <div class="course-hero__content">
+                    <span class="course-hero__badge">🔵 Niveau Avancé</span>
+                    <h1 class="course-hero__title">Python Avancé</h1>
+                    <p class="course-hero__description">
+                        Maîtrisez les concepts avancés de Python : héritage, décorateurs, générateurs, 
+                        context managers, API REST, tests unitaires et bonnes pratiques professionnelles.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <div class="container">
+            <div class="course-layout">
+                <aside class="course-sidebar">
+                    <h3 class="course-sidebar__title">Chapitres</h3>
+                    <nav class="course-sidebar__nav">
+                        <ul class="course-sidebar__list">
+                            <li><a href="#chapter-1" class="course-sidebar__link active">1. Héritage et polymorphisme</a></li>
+                            <li><a href="#chapter-2" class="course-sidebar__link">2. Classes abstraites</a></li>
+                            <li><a href="#chapter-3" class="course-sidebar__link">3. Décorateurs</a></li>
+                            <li><a href="#chapter-4" class="course-sidebar__link">4. Générateurs et itérateurs</a></li>
+                            <li><a href="#chapter-5" class="course-sidebar__link">5. Context managers</a></li>
+                            <li><a href="#chapter-6" class="course-sidebar__link">6. Expressions régulières</a></li>
+                            <li><a href="#chapter-7" class="course-sidebar__link">7. API REST avec requests</a></li>
+                            <li><a href="#chapter-8" class="course-sidebar__link">8. Tests unitaires</a></li>
+                            <li><a href="#chapter-9" class="course-sidebar__link">9. Logging et debugging</a></li>
+                            <li><a href="#chapter-10" class="course-sidebar__link">10. Projet complet</a></li>
+                        </ul>
+                    </nav>
+                </aside>
+
+                <div class="course-content">
+                    
+                    <!-- Chapter 1: Inheritance -->
+                    <article class="chapter" id="chapter-1">
+                        <header class="chapter__header">
+                            <span class="chapter__number">Chapitre 1</span>
+                            <h2 class="chapter__title">Héritage et polymorphisme</h2>
+                        </header>
+                        <div class="chapter__content">
+                            <h3>Héritage simple</h3>
+                            <p>L'héritage permet à une classe d'hériter des attributs et méthodes d'une autre classe.</p>
+
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">class</span> <span class="code-function">Animal</span>:
+    <span class="code-keyword">def</span> <span class="code-function">__init__</span>(self, nom):
+        self.nom = nom
+    
+    <span class="code-keyword">def</span> <span class="code-function">parler</span>(self):
+        <span class="code-keyword">raise</span> NotImplementedError(<span class="code-string">"Les sous-classes doivent implémenter cette méthode"</span>)
+    
+    <span class="code-keyword">def</span> <span class="code-function">se_presenter</span>(self):
+        <span class="code-keyword">return</span> <span class="code-string">f"Je suis {self.nom}"</span>
+
+<span class="code-keyword">class</span> <span class="code-function">Chien</span>(Animal):
+    <span class="code-keyword">def</span> <span class="code-function">__init__</span>(self, nom, race):
+        <span class="code-builtin">super</span>().__init__(nom)  <span class="code-comment"># Appel du constructeur parent</span>
+        self.race = race
+    
+    <span class="code-keyword">def</span> <span class="code-function">parler</span>(self):
+        <span class="code-keyword">return</span> <span class="code-string">"Wouf !"</span>
+
+<span class="code-keyword">class</span> <span class="code-function">Chat</span>(Animal):
+    <span class="code-keyword">def</span> <span class="code-function">parler</span>(self):
+        <span class="code-keyword">return</span> <span class="code-string">"Miaou !"</span>
+
+<span class="code-comment"># Utilisation</span>
+rex = Chien(<span class="code-string">"Rex"</span>, <span class="code-string">"Berger allemand"</span>)
+felix = Chat(<span class="code-string">"Félix"</span>)
+
+<span class="code-builtin">print</span>(rex.se_presenter())  <span class="code-comment"># Je suis Rex (hérité)</span>
+<span class="code-builtin">print</span>(rex.parler())        <span class="code-comment"># Wouf ! (surchargé)</span>
+<span class="code-builtin">print</span>(felix.parler())      <span class="code-comment"># Miaou !</span></code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Polymorphisme</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-comment"># Polymorphisme : traiter différents objets de manière uniforme</span>
+<span class="code-keyword">def</span> <span class="code-function">faire_parler</span>(animal):
+    <span class="code-builtin">print</span>(<span class="code-string">f"{animal.nom} dit : {animal.parler()}"</span>)
+
+animaux = [Chien(<span class="code-string">"Rex"</span>, <span class="code-string">"Labrador"</span>), Chat(<span class="code-string">"Minou"</span>), Chien(<span class="code-string">"Max"</span>, <span class="code-string">"Beagle"</span>)]
+
+<span class="code-keyword">for</span> animal <span class="code-keyword">in</span> animaux:
+    faire_parler(animal)
+<span class="code-comment"># Rex dit : Wouf !</span>
+<span class="code-comment"># Minou dit : Miaou !</span>
+<span class="code-comment"># Max dit : Wouf !</span></code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Héritage multiple</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">class</span> <span class="code-function">Volant</span>:
+    <span class="code-keyword">def</span> <span class="code-function">voler</span>(self):
+        <span class="code-keyword">return</span> <span class="code-string">"Je vole !"</span>
+
+<span class="code-keyword">class</span> <span class="code-function">Nageant</span>:
+    <span class="code-keyword">def</span> <span class="code-function">nager</span>(self):
+        <span class="code-keyword">return</span> <span class="code-string">"Je nage !"</span>
+
+<span class="code-keyword">class</span> <span class="code-function">Canard</span>(Animal, Volant, Nageant):
+    <span class="code-keyword">def</span> <span class="code-function">parler</span>(self):
+        <span class="code-keyword">return</span> <span class="code-string">"Coin coin !"</span>
+
+donald = Canard(<span class="code-string">"Donald"</span>)
+<span class="code-builtin">print</span>(donald.parler())  <span class="code-comment"># Coin coin !</span>
+<span class="code-builtin">print</span>(donald.voler())   <span class="code-comment"># Je vole !</span>
+<span class="code-builtin">print</span>(donald.nager())   <span class="code-comment"># Je nage !</span>
+
+<span class="code-comment"># Voir l'ordre de résolution des méthodes (MRO)</span>
+<span class="code-builtin">print</span>(Canard.__mro__)</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Chapter 2: Abstract Classes -->
+                    <article class="chapter" id="chapter-2">
+                        <header class="chapter__header">
+                            <span class="chapter__number">Chapitre 2</span>
+                            <h2 class="chapter__title">Classes abstraites et interfaces</h2>
+                        </header>
+                        <div class="chapter__content">
+                            <h3>Classes abstraites avec ABC</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">from</span> abc <span class="code-keyword">import</span> ABC, abstractmethod
+
+<span class="code-keyword">class</span> <span class="code-function">Forme</span>(ABC):
+    <span class="code-string">"""Classe abstraite représentant une forme géométrique"""</span>
+    
+    @abstractmethod
+    <span class="code-keyword">def</span> <span class="code-function">aire</span>(self):
+        <span class="code-string">"""Calcule l'aire de la forme"""</span>
+        <span class="code-keyword">pass</span>
+    
+    @abstractmethod
+    <span class="code-keyword">def</span> <span class="code-function">perimetre</span>(self):
+        <span class="code-string">"""Calcule le périmètre de la forme"""</span>
+        <span class="code-keyword">pass</span>
+    
+    <span class="code-keyword">def</span> <span class="code-function">description</span>(self):
+        <span class="code-keyword">return</span> <span class="code-string">f"Aire: {self.aire()}, Périmètre: {self.perimetre()}"</span>
+
+<span class="code-keyword">class</span> <span class="code-function">Rectangle</span>(Forme):
+    <span class="code-keyword">def</span> <span class="code-function">__init__</span>(self, largeur, hauteur):
+        self.largeur = largeur
+        self.hauteur = hauteur
+    
+    <span class="code-keyword">def</span> <span class="code-function">aire</span>(self):
+        <span class="code-keyword">return</span> self.largeur * self.hauteur
+    
+    <span class="code-keyword">def</span> <span class="code-function">perimetre</span>(self):
+        <span class="code-keyword">return</span> <span class="code-number">2</span> * (self.largeur + self.hauteur)
+
+<span class="code-keyword">class</span> <span class="code-function">Cercle</span>(Forme):
+    <span class="code-keyword">def</span> <span class="code-function">__init__</span>(self, rayon):
+        self.rayon = rayon
+    
+    <span class="code-keyword">def</span> <span class="code-function">aire</span>(self):
+        <span class="code-keyword">import</span> math
+        <span class="code-keyword">return</span> math.pi * self.rayon ** <span class="code-number">2</span>
+    
+    <span class="code-keyword">def</span> <span class="code-function">perimetre</span>(self):
+        <span class="code-keyword">import</span> math
+        <span class="code-keyword">return</span> <span class="code-number">2</span> * math.pi * self.rayon
+
+<span class="code-comment"># forme = Forme()  # ❌ TypeError: Can't instantiate abstract class</span>
+rect = Rectangle(<span class="code-number">5</span>, <span class="code-number">3</span>)
+<span class="code-builtin">print</span>(rect.description())  <span class="code-comment"># Aire: 15, Périmètre: 16</span></code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Properties</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">class</span> <span class="code-function">Temperature</span>:
+    <span class="code-keyword">def</span> <span class="code-function">__init__</span>(self, celsius=<span class="code-number">0</span>):
+        self._celsius = celsius
+    
+    @property
+    <span class="code-keyword">def</span> <span class="code-function">celsius</span>(self):
+        <span class="code-string">"""Getter pour celsius"""</span>
+        <span class="code-keyword">return</span> self._celsius
+    
+    @celsius.setter
+    <span class="code-keyword">def</span> <span class="code-function">celsius</span>(self, value):
+        <span class="code-string">"""Setter avec validation"""</span>
+        <span class="code-keyword">if</span> value < -<span class="code-number">273.15</span>:
+            <span class="code-keyword">raise</span> ValueError(<span class="code-string">"Température sous le zéro absolu impossible"</span>)
+        self._celsius = value
+    
+    @property
+    <span class="code-keyword">def</span> <span class="code-function">fahrenheit</span>(self):
+        <span class="code-string">"""Propriété calculée"""</span>
+        <span class="code-keyword">return</span> self._celsius * <span class="code-number">9</span>/<span class="code-number">5</span> + <span class="code-number">32</span>
+    
+    @fahrenheit.setter
+    <span class="code-keyword">def</span> <span class="code-function">fahrenheit</span>(self, value):
+        self.celsius = (value - <span class="code-number">32</span>) * <span class="code-number">5</span>/<span class="code-number">9</span>
+
+temp = Temperature(<span class="code-number">25</span>)
+<span class="code-builtin">print</span>(temp.celsius)     <span class="code-comment"># 25</span>
+<span class="code-builtin">print</span>(temp.fahrenheit)  <span class="code-comment"># 77.0</span>
+temp.fahrenheit = <span class="code-number">100</span>
+<span class="code-builtin">print</span>(temp.celsius)     <span class="code-comment"># 37.78</span></code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Chapter 3: Decorators -->
+                    <article class="chapter" id="chapter-3">
+                        <header class="chapter__header">
+                            <span class="chapter__number">Chapitre 3</span>
+                            <h2 class="chapter__title">Les Décorateurs</h2>
+                        </header>
+                        <div class="chapter__content">
+                            <h3>Comprendre les décorateurs</h3>
+                            <p>Un décorateur est une fonction qui modifie le comportement d'une autre fonction.</p>
+
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-comment"># Décorateur simple</span>
+<span class="code-keyword">def</span> <span class="code-function">mon_decorateur</span>(fonction):
+    <span class="code-keyword">def</span> <span class="code-function">wrapper</span>(*args, **kwargs):
+        <span class="code-builtin">print</span>(<span class="code-string">"Avant l'appel"</span>)
+        resultat = fonction(*args, **kwargs)
+        <span class="code-builtin">print</span>(<span class="code-string">"Après l'appel"</span>)
+        <span class="code-keyword">return</span> resultat
+    <span class="code-keyword">return</span> wrapper
+
+@mon_decorateur
+<span class="code-keyword">def</span> <span class="code-function">dire_bonjour</span>(nom):
+    <span class="code-builtin">print</span>(<span class="code-string">f"Bonjour {nom} !"</span>)
+
+dire_bonjour(<span class="code-string">"Alice"</span>)
+<span class="code-comment"># Avant l'appel</span>
+<span class="code-comment"># Bonjour Alice !</span>
+<span class="code-comment"># Après l'appel</span></code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Décorateurs pratiques</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">import</span> time
+<span class="code-keyword">from</span> functools <span class="code-keyword">import</span> wraps
+
+<span class="code-comment"># Décorateur de mesure de temps</span>
+<span class="code-keyword">def</span> <span class="code-function">timer</span>(func):
+    @wraps(func)
+    <span class="code-keyword">def</span> <span class="code-function">wrapper</span>(*args, **kwargs):
+        start = time.time()
+        result = func(*args, **kwargs)
+        end = time.time()
+        <span class="code-builtin">print</span>(<span class="code-string">f"{func.__name__} exécuté en {end - start:.4f}s"</span>)
+        <span class="code-keyword">return</span> result
+    <span class="code-keyword">return</span> wrapper
+
+<span class="code-comment"># Décorateur de mise en cache</span>
+<span class="code-keyword">def</span> <span class="code-function">memoize</span>(func):
+    cache = {}
+    @wraps(func)
+    <span class="code-keyword">def</span> <span class="code-function">wrapper</span>(*args):
+        <span class="code-keyword">if</span> args <span class="code-keyword">not in</span> cache:
+            cache[args] = func(*args)
+        <span class="code-keyword">return</span> cache[args]
+    <span class="code-keyword">return</span> wrapper
+
+@timer
+@memoize
+<span class="code-keyword">def</span> <span class="code-function">fibonacci</span>(n):
+    <span class="code-keyword">if</span> n < <span class="code-number">2</span>:
+        <span class="code-keyword">return</span> n
+    <span class="code-keyword">return</span> fibonacci(n-<span class="code-number">1</span>) + fibonacci(n-<span class="code-number">2</span>)
+
+<span class="code-builtin">print</span>(fibonacci(<span class="code-number">35</span>))</code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Décorateurs avec paramètres</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">def</span> <span class="code-function">repeat</span>(n):
+    <span class="code-string">"""Décorateur qui répète l'exécution n fois"""</span>
+    <span class="code-keyword">def</span> <span class="code-function">decorator</span>(func):
+        @wraps(func)
+        <span class="code-keyword">def</span> <span class="code-function">wrapper</span>(*args, **kwargs):
+            <span class="code-keyword">for</span> _ <span class="code-keyword">in</span> <span class="code-builtin">range</span>(n):
+                result = func(*args, **kwargs)
+            <span class="code-keyword">return</span> result
+        <span class="code-keyword">return</span> wrapper
+    <span class="code-keyword">return</span> decorator
+
+@repeat(<span class="code-number">3</span>)
+<span class="code-keyword">def</span> <span class="code-function">saluer</span>(nom):
+    <span class="code-builtin">print</span>(<span class="code-string">f"Salut {nom} !"</span>)
+
+saluer(<span class="code-string">"Bob"</span>)
+<span class="code-comment"># Salut Bob ! (affiché 3 fois)</span></code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Chapter 4: Generators -->
+                    <article class="chapter" id="chapter-4">
+                        <header class="chapter__header">
+                            <span class="chapter__number">Chapitre 4</span>
+                            <h2 class="chapter__title">Générateurs et itérateurs</h2>
+                        </header>
+                        <div class="chapter__content">
+                            <h3>Générateurs avec yield</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-comment"># Générateur simple</span>
+<span class="code-keyword">def</span> <span class="code-function">compteur</span>(max):
+    n = <span class="code-number">0</span>
+    <span class="code-keyword">while</span> n < max:
+        <span class="code-keyword">yield</span> n
+        n += <span class="code-number">1</span>
+
+<span class="code-comment"># Utilisation</span>
+<span class="code-keyword">for</span> i <span class="code-keyword">in</span> compteur(<span class="code-number">5</span>):
+    <span class="code-builtin">print</span>(i)  <span class="code-comment"># 0, 1, 2, 3, 4</span>
+
+<span class="code-comment"># Générateur de Fibonacci</span>
+<span class="code-keyword">def</span> <span class="code-function">fibonacci_gen</span>(limit):
+    a, b = <span class="code-number">0</span>, <span class="code-number">1</span>
+    <span class="code-keyword">while</span> a < limit:
+        <span class="code-keyword">yield</span> a
+        a, b = b, a + b
+
+<span class="code-builtin">print</span>(<span class="code-builtin">list</span>(fibonacci_gen(<span class="code-number">100</span>)))
+<span class="code-comment"># [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89]</span></code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Expressions génératrices</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-comment"># List comprehension (crée une liste en mémoire)</span>
+liste = [x**<span class="code-number">2</span> <span class="code-keyword">for</span> x <span class="code-keyword">in</span> <span class="code-builtin">range</span>(<span class="code-number">1000000</span>)]
+
+<span class="code-comment"># Expression génératrice (lazy evaluation)</span>
+gen = (x**<span class="code-number">2</span> <span class="code-keyword">for</span> x <span class="code-keyword">in</span> <span class="code-builtin">range</span>(<span class="code-number">1000000</span>))
+
+<span class="code-comment"># Utilisation avec sum, max, etc.</span>
+total = <span class="code-builtin">sum</span>(x**<span class="code-number">2</span> <span class="code-keyword">for</span> x <span class="code-keyword">in</span> <span class="code-builtin">range</span>(<span class="code-number">100</span>))
+<span class="code-builtin">print</span>(total)  <span class="code-comment"># 328350</span></code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Itérateurs personnalisés</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">class</span> <span class="code-function">Countdown</span>:
+    <span class="code-string">"""Itérateur compte à rebours"""</span>
+    <span class="code-keyword">def</span> <span class="code-function">__init__</span>(self, start):
+        self.start = start
+    
+    <span class="code-keyword">def</span> <span class="code-function">__iter__</span>(self):
+        self.current = self.start
+        <span class="code-keyword">return</span> self
+    
+    <span class="code-keyword">def</span> <span class="code-function">__next__</span>(self):
+        <span class="code-keyword">if</span> self.current <= <span class="code-number">0</span>:
+            <span class="code-keyword">raise</span> StopIteration
+        self.current -= <span class="code-number">1</span>
+        <span class="code-keyword">return</span> self.current + <span class="code-number">1</span>
+
+<span class="code-keyword">for</span> n <span class="code-keyword">in</span> Countdown(<span class="code-number">5</span>):
+    <span class="code-builtin">print</span>(n)  <span class="code-comment"># 5, 4, 3, 2, 1</span></code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Chapter 5: Context Managers -->
+                    <article class="chapter" id="chapter-5">
+                        <header class="chapter__header">
+                            <span class="chapter__number">Chapitre 5</span>
+                            <h2 class="chapter__title">Context Managers</h2>
+                        </header>
+                        <div class="chapter__content">
+                            <h3>Créer un context manager avec une classe</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">class</span> <span class="code-function">Timer</span>:
+    <span class="code-string">"""Context manager pour mesurer le temps d'exécution"""</span>
+    
+    <span class="code-keyword">def</span> <span class="code-function">__enter__</span>(self):
+        <span class="code-keyword">import</span> time
+        self.start = time.time()
+        <span class="code-keyword">return</span> self
+    
+    <span class="code-keyword">def</span> <span class="code-function">__exit__</span>(self, exc_type, exc_val, exc_tb):
+        <span class="code-keyword">import</span> time
+        self.end = time.time()
+        self.elapsed = self.end - self.start
+        <span class="code-builtin">print</span>(<span class="code-string">f"Temps écoulé: {self.elapsed:.4f}s"</span>)
+        <span class="code-keyword">return</span> <span class="code-keyword">False</span>  <span class="code-comment"># Ne pas supprimer les exceptions</span>
+
+<span class="code-comment"># Utilisation</span>
+<span class="code-keyword">with</span> Timer():
+    <span class="code-comment"># Code à mesurer</span>
+    total = <span class="code-builtin">sum</span>(<span class="code-builtin">range</span>(<span class="code-number">1000000</span>))</code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Context manager avec @contextmanager</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">from</span> contextlib <span class="code-keyword">import</span> contextmanager
+
+@contextmanager
+<span class="code-keyword">def</span> <span class="code-function">open_file</span>(filename, mode):
+    <span class="code-string">"""Context manager pour gérer un fichier"""</span>
+    f = <span class="code-builtin">open</span>(filename, mode)
+    <span class="code-keyword">try</span>:
+        <span class="code-keyword">yield</span> f
+    <span class="code-keyword">finally</span>:
+        f.close()
+
+@contextmanager
+<span class="code-keyword">def</span> <span class="code-function">change_directory</span>(path):
+    <span class="code-string">"""Change temporairement de répertoire"""</span>
+    <span class="code-keyword">import</span> os
+    original = os.getcwd()
+    <span class="code-keyword">try</span>:
+        os.chdir(path)
+        <span class="code-keyword">yield</span>
+    <span class="code-keyword">finally</span>:
+        os.chdir(original)
+
+<span class="code-comment"># Utilisation</span>
+<span class="code-keyword">with</span> change_directory(<span class="code-string">"/tmp"</span>):
+    <span class="code-builtin">print</span>(os.getcwd())  <span class="code-comment"># /tmp</span>
+<span class="code-builtin">print</span>(os.getcwd())  <span class="code-comment"># Répertoire original</span></code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Chapter 6: Regex -->
+                    <article class="chapter" id="chapter-6">
+                        <header class="chapter__header">
+                            <span class="chapter__number">Chapitre 6</span>
+                            <h2 class="chapter__title">Expressions régulières</h2>
+                        </header>
+                        <div class="chapter__content">
+                            <h3>Le module re</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">import</span> re
+
+texte = <span class="code-string">"Mon email est contact@example.com et mon tel est 06-12-34-56-78"</span>
+
+<span class="code-comment"># Recherche simple</span>
+match = re.search(<span class="code-string">r"\d{2}-\d{2}-\d{2}-\d{2}-\d{2}"</span>, texte)
+<span class="code-keyword">if</span> match:
+    <span class="code-builtin">print</span>(match.group())  <span class="code-comment"># 06-12-34-56-78</span>
+
+<span class="code-comment"># Trouver toutes les correspondances</span>
+emails = re.findall(<span class="code-string">r"[\w.-]+@[\w.-]+\.\w+"</span>, texte)
+<span class="code-builtin">print</span>(emails)  <span class="code-comment"># ['contact@example.com']</span>
+
+<span class="code-comment"># Substitution</span>
+nouveau_texte = re.sub(<span class="code-string">r"\d"</span>, <span class="code-string">"X"</span>, texte)
+<span class="code-builtin">print</span>(nouveau_texte)  <span class="code-comment"># ... XX-XX-XX-XX-XX</span>
+
+<span class="code-comment"># Découpage</span>
+parties = re.split(<span class="code-string">r"[\s,;]+"</span>, <span class="code-string">"un, deux; trois quatre"</span>)
+<span class="code-builtin">print</span>(parties)  <span class="code-comment"># ['un', 'deux', 'trois', 'quatre']</span></code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Motifs courants</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-comment"># Email</span>
+email_pattern = <span class="code-string">r"^[\w.-]+@[\w.-]+\.\w{2,}$"</span>
+
+<span class="code-comment"># Téléphone français</span>
+tel_pattern = <span class="code-string">r"^(?:0|\+33)[1-9](?:[\s.-]?\d{2}){4}$"</span>
+
+<span class="code-comment"># URL</span>
+url_pattern = <span class="code-string">r"https?://[\w.-]+(?:/[\w.-]*)*"</span>
+
+<span class="code-comment"># Date (JJ/MM/AAAA)</span>
+date_pattern = <span class="code-string">r"\d{2}/\d{2}/\d{4}"</span>
+
+<span class="code-comment"># Validation</span>
+<span class="code-keyword">def</span> <span class="code-function">valider_email</span>(email):
+    <span class="code-keyword">return</span> <span class="code-builtin">bool</span>(re.match(email_pattern, email))
+
+<span class="code-builtin">print</span>(valider_email(<span class="code-string">"test@example.com"</span>))  <span class="code-comment"># True</span>
+<span class="code-builtin">print</span>(valider_email(<span class="code-string">"invalid-email"</span>))    <span class="code-comment"># False</span></code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Chapter 7: API REST -->
+                    <article class="chapter" id="chapter-7">
+                        <header class="chapter__header">
+                            <span class="chapter__number">Chapitre 7</span>
+                            <h2 class="chapter__title">API REST avec requests</h2>
+                        </header>
+                        <div class="chapter__content">
+                            <h3>Requêtes HTTP</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">import</span> requests
+
+<span class="code-comment"># GET - Récupérer des données</span>
+response = requests.get(<span class="code-string">"https://api.github.com/users/python"</span>)
+<span class="code-builtin">print</span>(response.status_code)  <span class="code-comment"># 200</span>
+<span class="code-builtin">print</span>(response.json())       <span class="code-comment"># Données JSON</span>
+
+<span class="code-comment"># GET avec paramètres</span>
+params = {<span class="code-string">"q"</span>: <span class="code-string">"python"</span>, <span class="code-string">"sort"</span>: <span class="code-string">"stars"</span>}
+response = requests.get(
+    <span class="code-string">"https://api.github.com/search/repositories"</span>,
+    params=params
+)
+
+<span class="code-comment"># POST - Envoyer des données</span>
+data = {<span class="code-string">"username"</span>: <span class="code-string">"alice"</span>, <span class="code-string">"email"</span>: <span class="code-string">"alice@example.com"</span>}
+response = requests.post(<span class="code-string">"https://api.example.com/users"</span>, json=data)
+
+<span class="code-comment"># Headers personnalisés</span>
+headers = {<span class="code-string">"Authorization"</span>: <span class="code-string">"Bearer token123"</span>}
+response = requests.get(<span class="code-string">"https://api.example.com/protected"</span>, headers=headers)</code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Gestion des erreurs</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">import</span> requests
+<span class="code-keyword">from</span> requests.exceptions <span class="code-keyword">import</span> RequestException
+
+<span class="code-keyword">def</span> <span class="code-function">fetch_data</span>(url):
+    <span class="code-keyword">try</span>:
+        response = requests.get(url, timeout=<span class="code-number">10</span>)
+        response.raise_for_status()  <span class="code-comment"># Lève une exception si erreur HTTP</span>
+        <span class="code-keyword">return</span> response.json()
+    <span class="code-keyword">except</span> requests.Timeout:
+        <span class="code-builtin">print</span>(<span class="code-string">"Timeout - Le serveur ne répond pas"</span>)
+    <span class="code-keyword">except</span> requests.HTTPError <span class="code-keyword">as</span> e:
+        <span class="code-builtin">print</span>(<span class="code-string">f"Erreur HTTP: {e}"</span>)
+    <span class="code-keyword">except</span> RequestException <span class="code-keyword">as</span> e:
+        <span class="code-builtin">print</span>(<span class="code-string">f"Erreur de requête: {e}"</span>)
+    <span class="code-keyword">return</span> <span class="code-keyword">None</span></code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Chapter 8: Unit Testing -->
+                    <article class="chapter" id="chapter-8">
+                        <header class="chapter__header">
+                            <span class="chapter__number">Chapitre 8</span>
+                            <h2 class="chapter__title">Tests unitaires</h2>
+                        </header>
+                        <div class="chapter__content">
+                            <h3>unittest</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python - test_calculatrice.py</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">import</span> unittest
+
+<span class="code-keyword">def</span> <span class="code-function">additionner</span>(a, b):
+    <span class="code-keyword">return</span> a + b
+
+<span class="code-keyword">def</span> <span class="code-function">diviser</span>(a, b):
+    <span class="code-keyword">if</span> b == <span class="code-number">0</span>:
+        <span class="code-keyword">raise</span> ValueError(<span class="code-string">"Division par zéro"</span>)
+    <span class="code-keyword">return</span> a / b
+
+<span class="code-keyword">class</span> <span class="code-function">TestCalculatrice</span>(unittest.TestCase):
+    
+    <span class="code-keyword">def</span> <span class="code-function">test_addition</span>(self):
+        self.assertEqual(additionner(<span class="code-number">2</span>, <span class="code-number">3</span>), <span class="code-number">5</span>)
+        self.assertEqual(additionner(-<span class="code-number">1</span>, <span class="code-number">1</span>), <span class="code-number">0</span>)
+    
+    <span class="code-keyword">def</span> <span class="code-function">test_division</span>(self):
+        self.assertEqual(diviser(<span class="code-number">10</span>, <span class="code-number">2</span>), <span class="code-number">5</span>)
+        self.assertAlmostEqual(diviser(<span class="code-number">1</span>, <span class="code-number">3</span>), <span class="code-number">0.333</span>, places=<span class="code-number">2</span>)
+    
+    <span class="code-keyword">def</span> <span class="code-function">test_division_par_zero</span>(self):
+        <span class="code-keyword">with</span> self.assertRaises(ValueError):
+            diviser(<span class="code-number">10</span>, <span class="code-number">0</span>)
+
+<span class="code-keyword">if</span> __name__ == <span class="code-string">"__main__"</span>:
+    unittest.main()</code></pre>
+                                </div>
+                            </div>
+
+                            <h3>pytest (recommandé)</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python - test_app.py</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">import</span> pytest
+
+<span class="code-keyword">def</span> <span class="code-function">test_addition</span>():
+    <span class="code-keyword">assert</span> additionner(<span class="code-number">2</span>, <span class="code-number">3</span>) == <span class="code-number">5</span>
+
+<span class="code-keyword">def</span> <span class="code-function">test_division_par_zero</span>():
+    <span class="code-keyword">with</span> pytest.raises(ValueError):
+        diviser(<span class="code-number">10</span>, <span class="code-number">0</span>)
+
+<span class="code-comment"># Fixtures</span>
+@pytest.fixture
+<span class="code-keyword">def</span> <span class="code-function">sample_data</span>():
+    <span class="code-keyword">return</span> [<span class="code-number">1</span>, <span class="code-number">2</span>, <span class="code-number">3</span>, <span class="code-number">4</span>, <span class="code-number">5</span>]
+
+<span class="code-keyword">def</span> <span class="code-function">test_sum</span>(sample_data):
+    <span class="code-keyword">assert</span> <span class="code-builtin">sum</span>(sample_data) == <span class="code-number">15</span>
+
+<span class="code-comment"># Lancer: pytest test_app.py -v</span></code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Chapter 9: Logging -->
+                    <article class="chapter" id="chapter-9">
+                        <header class="chapter__header">
+                            <span class="chapter__number">Chapitre 9</span>
+                            <h2 class="chapter__title">Logging et debugging</h2>
+                        </header>
+                        <div class="chapter__content">
+                            <h3>Le module logging</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">import</span> logging
+
+<span class="code-comment"># Configuration de base</span>
+logging.basicConfig(
+    level=logging.DEBUG,
+    format=<span class="code-string">"%(asctime)s - %(name)s - %(levelname)s - %(message)s"</span>,
+    handlers=[
+        logging.FileHandler(<span class="code-string">"app.log"</span>),
+        logging.StreamHandler()  <span class="code-comment"># Console</span>
+    ]
+)
+
+logger = logging.getLogger(__name__)
+
+<span class="code-comment"># Niveaux de log</span>
+logger.debug(<span class="code-string">"Message de debug"</span>)
+logger.info(<span class="code-string">"Information"</span>)
+logger.warning(<span class="code-string">"Avertissement"</span>)
+logger.error(<span class="code-string">"Erreur"</span>)
+logger.critical(<span class="code-string">"Critique"</span>)
+
+<span class="code-comment"># Log avec exception</span>
+<span class="code-keyword">try</span>:
+    <span class="code-number">1</span> / <span class="code-number">0</span>
+<span class="code-keyword">except</span> ZeroDivisionError:
+    logger.exception(<span class="code-string">"Une erreur s'est produite"</span>)</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Chapter 10: Project -->
+                    <article class="chapter" id="chapter-10">
+                        <header class="chapter__header">
+                            <span class="chapter__number">Chapitre 10</span>
+                            <h2 class="chapter__title">Projet complet : API Météo</h2>
+                        </header>
+                        <div class="chapter__content">
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python - weather_app.py</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">import</span> requests
+<span class="code-keyword">import</span> logging
+<span class="code-keyword">from</span> abc <span class="code-keyword">import</span> ABC, abstractmethod
+<span class="code-keyword">from</span> functools <span class="code-keyword">import</span> wraps
+<span class="code-keyword">import</span> time
+
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
+
+<span class="code-comment"># Décorateur de cache</span>
+<span class="code-keyword">def</span> <span class="code-function">cache</span>(ttl=<span class="code-number">300</span>):
+    <span class="code-keyword">def</span> <span class="code-function">decorator</span>(func):
+        _cache = {}
+        @wraps(func)
+        <span class="code-keyword">def</span> <span class="code-function">wrapper</span>(*args):
+            now = time.time()
+            <span class="code-keyword">if</span> args <span class="code-keyword">in</span> _cache:
+                result, timestamp = _cache[args]
+                <span class="code-keyword">if</span> now - timestamp < ttl:
+                    logger.info(<span class="code-string">"Cache hit"</span>)
+                    <span class="code-keyword">return</span> result
+            result = func(*args)
+            _cache[args] = (result, now)
+            <span class="code-keyword">return</span> result
+        <span class="code-keyword">return</span> wrapper
+    <span class="code-keyword">return</span> decorator
+
+<span class="code-comment"># Classe abstraite</span>
+<span class="code-keyword">class</span> <span class="code-function">WeatherProvider</span>(ABC):
+    @abstractmethod
+    <span class="code-keyword">def</span> <span class="code-function">get_weather</span>(self, city):
+        <span class="code-keyword">pass</span>
+
+<span class="code-keyword">class</span> <span class="code-function">OpenWeatherAPI</span>(WeatherProvider):
+    <span class="code-keyword">def</span> <span class="code-function">__init__</span>(self, api_key):
+        self.api_key = api_key
+        self.base_url = <span class="code-string">"https://api.openweathermap.org/data/2.5/weather"</span>
+    
+    @cache(ttl=<span class="code-number">600</span>)
+    <span class="code-keyword">def</span> <span class="code-function">get_weather</span>(self, city):
+        params = {<span class="code-string">"q"</span>: city, <span class="code-string">"appid"</span>: self.api_key, <span class="code-string">"units"</span>: <span class="code-string">"metric"</span>}
+        <span class="code-keyword">try</span>:
+            response = requests.get(self.base_url, params=params, timeout=<span class="code-number">10</span>)
+            response.raise_for_status()
+            data = response.json()
+            <span class="code-keyword">return</span> {
+                <span class="code-string">"city"</span>: data[<span class="code-string">"name"</span>],
+                <span class="code-string">"temp"</span>: data[<span class="code-string">"main"</span>][<span class="code-string">"temp"</span>],
+                <span class="code-string">"description"</span>: data[<span class="code-string">"weather"</span>][<span class="code-number">0</span>][<span class="code-string">"description"</span>]
+            }
+        <span class="code-keyword">except</span> requests.RequestException <span class="code-keyword">as</span> e:
+            logger.error(<span class="code-string">f"Erreur API: {e}"</span>)
+            <span class="code-keyword">return</span> <span class="code-keyword">None</span>
+
+<span class="code-comment"># Utilisation</span>
+<span class="code-keyword">if</span> __name__ == <span class="code-string">"__main__"</span>:
+    api = OpenWeatherAPI(<span class="code-string">"votre_api_key"</span>)
+    weather = api.get_weather(<span class="code-string">"Paris"</span>)
+    <span class="code-keyword">if</span> weather:
+        <span class="code-builtin">print</span>(<span class="code-string">f"{weather['city']}: {weather['temp']}°C - {weather['description']}"</span>)</code></pre>
+                                </div>
+                            </div>
+
+                            <div class="info-box info-box--note">
+                                <div class="info-box__title">🎯 Félicitations !</div>
+                                <div class="info-box__content">
+                                    Vous avez terminé le niveau Avancé ! Vous maîtrisez maintenant les décorateurs, générateurs, 
+                                    API REST et tests unitaires. Continuez avec le <a href="expert.html">niveau Expert</a> 
+                                    pour découvrir la concurrence, l'optimisation et le machine learning.
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Navigation -->
+                    <nav class="chapter-nav">
+                        <a href="intermediate.html" class="chapter-nav__link chapter-nav__link--prev">
+                            <svg class="chapter-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M19 12H5M12 19l-7-7 7-7"/>
+                            </svg>
+                            <div>
+                                <span class="chapter-nav__label">Précédent</span>
+                                <span class="chapter-nav__title">Niveau Intermédiaire</span>
+                            </div>
+                        </a>
+                        <a href="expert.html" class="chapter-nav__link chapter-nav__link--next">
+                            <div>
+                                <span class="chapter-nav__label">Suivant</span>
+                                <span class="chapter-nav__title">Niveau Expert</span>
+                            </div>
+                            <svg class="chapter-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__bottom">
+                <p class="footer__copyright">© 2024 Learn Python. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Niveau Intermédiaire Python - POO, modules, fichiers et plus encore.">
+    <title>Niveau Intermédiaire | Learn Python</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="course-page">
+    <div class="progress-bar"><div class="progress-bar__fill"></div></div>
+
+    <header class="header scrolled" id="header">
+        <nav class="nav container">
+            <a href="index.html" class="nav__logo">
+                <span class="logo__icon">🐍</span>
+                <span class="logo__text">Learn<span class="text-accent">Python</span></span>
+            </a>
+            <div class="nav__menu" id="nav-menu">
+                <ul class="nav__list">
+                    <li class="nav__item"><a href="index.html" class="nav__link">Accueil</a></li>
+                    <li class="nav__item"><a href="beginner.html" class="nav__link">🟢 Débutant</a></li>
+                    <li class="nav__item"><a href="intermediate.html" class="nav__link active">🟡 Intermédiaire</a></li>
+                    <li class="nav__item"><a href="advanced.html" class="nav__link">🔵 Avancé</a></li>
+                    <li class="nav__item"><a href="expert.html" class="nav__link">🔴 Expert</a></li>
+                </ul>
+                <button class="nav__close" id="nav-close"><span>&times;</span></button>
+            </div>
+            <button class="nav__toggle" id="nav-toggle"><span class="hamburger"></span></button>
+        </nav>
+    </header>
+
+    <main class="main">
+        <section class="course-hero course-hero--intermediate">
+            <div class="course-hero__bg"></div>
+            <div class="container">
+                <div class="course-hero__content">
+                    <span class="course-hero__badge">🟡 Niveau Intermédiaire</span>
+                    <h1 class="course-hero__title">Approfondissement Python</h1>
+                    <p class="course-hero__description">
+                        Consolidez vos bases et découvrez les concepts avancés : manipulation de listes, 
+                        fonctions avancées, programmation orientée objet, modules et gestion de fichiers.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <div class="container">
+            <div class="course-layout">
+                <aside class="course-sidebar">
+                    <h3 class="course-sidebar__title">Chapitres</h3>
+                    <nav class="course-sidebar__nav">
+                        <ul class="course-sidebar__list">
+                            <li><a href="#chapter-1" class="course-sidebar__link active">1. Listes avancées</a></li>
+                            <li><a href="#chapter-2" class="course-sidebar__link">2. Fonctions avancées</a></li>
+                            <li><a href="#chapter-3" class="course-sidebar__link">3. Modules et packages</a></li>
+                            <li><a href="#chapter-4" class="course-sidebar__link">4. Gestion des fichiers</a></li>
+                            <li><a href="#chapter-5" class="course-sidebar__link">5. POO - Les bases</a></li>
+                            <li><a href="#chapter-6" class="course-sidebar__link">6. Bibliothèques standard</a></li>
+                            <li><a href="#chapter-7" class="course-sidebar__link">7. Exceptions avancées</a></li>
+                            <li><a href="#chapter-8" class="course-sidebar__link">8. Environnements virtuels</a></li>
+                            <li><a href="#chapter-9" class="course-sidebar__link">9. Mini-projets</a></li>
+                        </ul>
+                    </nav>
+                </aside>
+
+                <div class="course-content">
+                    
+                    <!-- Chapter 1: Advanced Lists -->
+                    <article class="chapter" id="chapter-1">
+                        <header class="chapter__header">
+                            <span class="chapter__number">Chapitre 1</span>
+                            <h2 class="chapter__title">Manipulation avancée des listes</h2>
+                        </header>
+                        <div class="chapter__content">
+                            <h3>List Comprehensions</h3>
+                            <p>Les list comprehensions permettent de créer des listes de manière concise et élégante.</p>
+
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-comment"># Méthode classique</span>
+carres = []
+<span class="code-keyword">for</span> x <span class="code-keyword">in</span> <span class="code-builtin">range</span>(<span class="code-number">10</span>):
+    carres.append(x ** <span class="code-number">2</span>)
+
+<span class="code-comment"># List comprehension (équivalent)</span>
+carres = [x ** <span class="code-number">2</span> <span class="code-keyword">for</span> x <span class="code-keyword">in</span> <span class="code-builtin">range</span>(<span class="code-number">10</span>)]
+<span class="code-comment"># [0, 1, 4, 9, 16, 25, 36, 49, 64, 81]</span>
+
+<span class="code-comment"># Avec condition</span>
+pairs = [x <span class="code-keyword">for</span> x <span class="code-keyword">in</span> <span class="code-builtin">range</span>(<span class="code-number">20</span>) <span class="code-keyword">if</span> x % <span class="code-number">2</span> == <span class="code-number">0</span>]
+<span class="code-comment"># [0, 2, 4, 6, 8, 10, 12, 14, 16, 18]</span>
+
+<span class="code-comment"># Avec transformation conditionnelle</span>
+resultat = [<span class="code-string">"pair"</span> <span class="code-keyword">if</span> x % <span class="code-number">2</span> == <span class="code-number">0</span> <span class="code-keyword">else</span> <span class="code-string">"impair"</span> <span class="code-keyword">for</span> x <span class="code-keyword">in</span> <span class="code-builtin">range</span>(<span class="code-number">5</span>)]
+<span class="code-comment"># ['pair', 'impair', 'pair', 'impair', 'pair']</span>
+
+<span class="code-comment"># Boucles imbriquées</span>
+matrice = [[j <span class="code-keyword">for</span> j <span class="code-keyword">in</span> <span class="code-builtin">range</span>(<span class="code-number">3</span>)] <span class="code-keyword">for</span> i <span class="code-keyword">in</span> <span class="code-builtin">range</span>(<span class="code-number">3</span>)]
+<span class="code-comment"># [[0, 1, 2], [0, 1, 2], [0, 1, 2]]</span></code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Slicing avancé</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code>liste = [<span class="code-number">0</span>, <span class="code-number">1</span>, <span class="code-number">2</span>, <span class="code-number">3</span>, <span class="code-number">4</span>, <span class="code-number">5</span>, <span class="code-number">6</span>, <span class="code-number">7</span>, <span class="code-number">8</span>, <span class="code-number">9</span>]
+
+<span class="code-comment"># Syntaxe : liste[debut:fin:pas]</span>
+<span class="code-builtin">print</span>(liste[<span class="code-number">2</span>:<span class="code-number">8</span>:<span class="code-number">2</span>])   <span class="code-comment"># [2, 4, 6]</span>
+<span class="code-builtin">print</span>(liste[::-<span class="code-number">1</span>])     <span class="code-comment"># [9, 8, 7, 6, 5, 4, 3, 2, 1, 0]</span>
+<span class="code-builtin">print</span>(liste[<span class="code-number">5</span>::-<span class="code-number">1</span>])    <span class="code-comment"># [5, 4, 3, 2, 1, 0]</span>
+
+<span class="code-comment"># Modification avec slicing</span>
+liste[<span class="code-number">2</span>:<span class="code-number">5</span>] = [<span class="code-number">20</span>, <span class="code-number">30</span>, <span class="code-number">40</span>]
+<span class="code-builtin">print</span>(liste)  <span class="code-comment"># [0, 1, 20, 30, 40, 5, 6, 7, 8, 9]</span>
+
+<span class="code-comment"># Suppression avec slicing</span>
+<span class="code-keyword">del</span> liste[<span class="code-number">2</span>:<span class="code-number">5</span>]</code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Fonctions map, filter, reduce</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">from</span> functools <span class="code-keyword">import</span> reduce
+
+nombres = [<span class="code-number">1</span>, <span class="code-number">2</span>, <span class="code-number">3</span>, <span class="code-number">4</span>, <span class="code-number">5</span>]
+
+<span class="code-comment"># map() - applique une fonction à chaque élément</span>
+doubles = <span class="code-builtin">list</span>(<span class="code-builtin">map</span>(<span class="code-keyword">lambda</span> x: x * <span class="code-number">2</span>, nombres))
+<span class="code-comment"># [2, 4, 6, 8, 10]</span>
+
+<span class="code-comment"># filter() - filtre les éléments</span>
+pairs = <span class="code-builtin">list</span>(<span class="code-builtin">filter</span>(<span class="code-keyword">lambda</span> x: x % <span class="code-number">2</span> == <span class="code-number">0</span>, nombres))
+<span class="code-comment"># [2, 4]</span>
+
+<span class="code-comment"># reduce() - réduit à une seule valeur</span>
+somme = reduce(<span class="code-keyword">lambda</span> a, b: a + b, nombres)
+<span class="code-comment"># 15</span>
+
+produit = reduce(<span class="code-keyword">lambda</span> a, b: a * b, nombres)
+<span class="code-comment"># 120</span></code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Chapter 2: Advanced Functions -->
+                    <article class="chapter" id="chapter-2">
+                        <header class="chapter__header">
+                            <span class="chapter__number">Chapitre 2</span>
+                            <h2 class="chapter__title">Fonctions avancées</h2>
+                        </header>
+                        <div class="chapter__content">
+                            <h3>*args et **kwargs</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-comment"># *args - arguments positionnels variables</span>
+<span class="code-keyword">def</span> <span class="code-function">somme</span>(*args):
+    <span class="code-keyword">return</span> <span class="code-builtin">sum</span>(args)
+
+<span class="code-builtin">print</span>(somme(<span class="code-number">1</span>, <span class="code-number">2</span>, <span class="code-number">3</span>))       <span class="code-comment"># 6</span>
+<span class="code-builtin">print</span>(somme(<span class="code-number">1</span>, <span class="code-number">2</span>, <span class="code-number">3</span>, <span class="code-number">4</span>, <span class="code-number">5</span>)) <span class="code-comment"># 15</span>
+
+<span class="code-comment"># **kwargs - arguments nommés variables</span>
+<span class="code-keyword">def</span> <span class="code-function">afficher_infos</span>(**kwargs):
+    <span class="code-keyword">for</span> cle, valeur <span class="code-keyword">in</span> kwargs.items():
+        <span class="code-builtin">print</span>(<span class="code-string">f"{cle}: {valeur}"</span>)
+
+afficher_infos(nom=<span class="code-string">"Alice"</span>, age=<span class="code-number">25</span>, ville=<span class="code-string">"Paris"</span>)
+
+<span class="code-comment"># Combinaison</span>
+<span class="code-keyword">def</span> <span class="code-function">fonction_complete</span>(obligatoire, *args, defaut=<span class="code-number">10</span>, **kwargs):
+    <span class="code-builtin">print</span>(<span class="code-string">f"Obligatoire: {obligatoire}"</span>)
+    <span class="code-builtin">print</span>(<span class="code-string">f"Args: {args}"</span>)
+    <span class="code-builtin">print</span>(<span class="code-string">f"Défaut: {defaut}"</span>)
+    <span class="code-builtin">print</span>(<span class="code-string">f"Kwargs: {kwargs}"</span>)
+
+fonction_complete(<span class="code-string">"test"</span>, <span class="code-number">1</span>, <span class="code-number">2</span>, <span class="code-number">3</span>, defaut=<span class="code-number">20</span>, extra=<span class="code-string">"valeur"</span>)</code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Fonctions lambda</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-comment"># Fonction lambda (anonyme)</span>
+carre = <span class="code-keyword">lambda</span> x: x ** <span class="code-number">2</span>
+<span class="code-builtin">print</span>(carre(<span class="code-number">5</span>))  <span class="code-comment"># 25</span>
+
+<span class="code-comment"># Tri personnalisé</span>
+personnes = [
+    {<span class="code-string">"nom"</span>: <span class="code-string">"Alice"</span>, <span class="code-string">"age"</span>: <span class="code-number">30</span>},
+    {<span class="code-string">"nom"</span>: <span class="code-string">"Bob"</span>, <span class="code-string">"age"</span>: <span class="code-number">25</span>},
+    {<span class="code-string">"nom"</span>: <span class="code-string">"Charlie"</span>, <span class="code-string">"age"</span>: <span class="code-number">35</span>}
+]
+
+<span class="code-comment"># Trier par âge</span>
+par_age = <span class="code-builtin">sorted</span>(personnes, key=<span class="code-keyword">lambda</span> p: p[<span class="code-string">"age"</span>])
+
+<span class="code-comment"># Trier par nom (ordre inverse)</span>
+par_nom = <span class="code-builtin">sorted</span>(personnes, key=<span class="code-keyword">lambda</span> p: p[<span class="code-string">"nom"</span>], reverse=<span class="code-keyword">True</span>)</code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Portée des variables (Scope)</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code>x = <span class="code-string">"global"</span>  <span class="code-comment"># Variable globale</span>
+
+<span class="code-keyword">def</span> <span class="code-function">externe</span>():
+    x = <span class="code-string">"enclosing"</span>  <span class="code-comment"># Variable englobante</span>
+    
+    <span class="code-keyword">def</span> <span class="code-function">interne</span>():
+        x = <span class="code-string">"local"</span>  <span class="code-comment"># Variable locale</span>
+        <span class="code-builtin">print</span>(x)
+    
+    interne()
+    <span class="code-builtin">print</span>(x)
+
+externe()
+<span class="code-builtin">print</span>(x)
+
+<span class="code-comment"># Modifier une variable globale</span>
+compteur = <span class="code-number">0</span>
+
+<span class="code-keyword">def</span> <span class="code-function">incrementer</span>():
+    <span class="code-keyword">global</span> compteur
+    compteur += <span class="code-number">1</span>
+
+incrementer()
+<span class="code-builtin">print</span>(compteur)  <span class="code-comment"># 1</span>
+
+<span class="code-comment"># nonlocal pour les fonctions imbriquées</span>
+<span class="code-keyword">def</span> <span class="code-function">externe2</span>():
+    x = <span class="code-number">10</span>
+    
+    <span class="code-keyword">def</span> <span class="code-function">interne</span>():
+        <span class="code-keyword">nonlocal</span> x
+        x = <span class="code-number">20</span>
+    
+    interne()
+    <span class="code-builtin">print</span>(x)  <span class="code-comment"># 20</span></code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Chapter 3: Modules -->
+                    <article class="chapter" id="chapter-3">
+                        <header class="chapter__header">
+                            <span class="chapter__number">Chapitre 3</span>
+                            <h2 class="chapter__title">Modules et packages</h2>
+                        </header>
+                        <div class="chapter__content">
+                            <h3>Importer des modules</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-comment"># Import complet</span>
+<span class="code-keyword">import</span> math
+<span class="code-builtin">print</span>(math.sqrt(<span class="code-number">16</span>))  <span class="code-comment"># 4.0</span>
+
+<span class="code-comment"># Import avec alias</span>
+<span class="code-keyword">import</span> math <span class="code-keyword">as</span> m
+<span class="code-builtin">print</span>(m.pi)  <span class="code-comment"># 3.14159...</span>
+
+<span class="code-comment"># Import spécifique</span>
+<span class="code-keyword">from</span> math <span class="code-keyword">import</span> sqrt, pi
+<span class="code-builtin">print</span>(sqrt(<span class="code-number">25</span>))  <span class="code-comment"># 5.0</span>
+
+<span class="code-comment"># Import de tout (déconseillé)</span>
+<span class="code-keyword">from</span> math <span class="code-keyword">import</span> *</code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Créer son propre module</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python - mon_module.py</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-string">"""Mon module personnalisé"""</span>
+
+PI = <span class="code-number">3.14159</span>
+
+<span class="code-keyword">def</span> <span class="code-function">aire_cercle</span>(rayon):
+    <span class="code-string">"""Calcule l'aire d'un cercle"""</span>
+    <span class="code-keyword">return</span> PI * rayon ** <span class="code-number">2</span>
+
+<span class="code-keyword">def</span> <span class="code-function">perimetre_cercle</span>(rayon):
+    <span class="code-string">"""Calcule le périmètre d'un cercle"""</span>
+    <span class="code-keyword">return</span> <span class="code-number">2</span> * PI * rayon
+
+<span class="code-keyword">if</span> __name__ == <span class="code-string">"__main__"</span>:
+    <span class="code-comment"># Code exécuté uniquement si le fichier est lancé directement</span>
+    <span class="code-builtin">print</span>(<span class="code-string">"Test du module"</span>)
+    <span class="code-builtin">print</span>(aire_cercle(<span class="code-number">5</span>))</code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Structure d'un package</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Structure</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code>mon_package/
+├── __init__.py
+├── module1.py
+├── module2.py
+└── sous_package/
+    ├── __init__.py
+    └── module3.py</code></pre>
+                                </div>
+                            </div>
+
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-comment"># Utilisation du package</span>
+<span class="code-keyword">from</span> mon_package <span class="code-keyword">import</span> module1
+<span class="code-keyword">from</span> mon_package.sous_package <span class="code-keyword">import</span> module3</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Chapter 4: File Handling -->
+                    <article class="chapter" id="chapter-4">
+                        <header class="chapter__header">
+                            <span class="chapter__number">Chapitre 4</span>
+                            <h2 class="chapter__title">Gestion des fichiers</h2>
+                        </header>
+                        <div class="chapter__content">
+                            <h3>Lecture de fichiers</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-comment"># Méthode classique</span>
+fichier = <span class="code-builtin">open</span>(<span class="code-string">"exemple.txt"</span>, <span class="code-string">"r"</span>)
+contenu = fichier.read()
+fichier.close()
+
+<span class="code-comment"># Avec context manager (recommandé)</span>
+<span class="code-keyword">with</span> <span class="code-builtin">open</span>(<span class="code-string">"exemple.txt"</span>, <span class="code-string">"r"</span>, encoding=<span class="code-string">"utf-8"</span>) <span class="code-keyword">as</span> f:
+    <span class="code-comment"># Lire tout le contenu</span>
+    contenu = f.read()
+    
+    <span class="code-comment"># Lire ligne par ligne</span>
+    f.seek(<span class="code-number">0</span>)  <span class="code-comment"># Retour au début</span>
+    <span class="code-keyword">for</span> ligne <span class="code-keyword">in</span> f:
+        <span class="code-builtin">print</span>(ligne.strip())
+    
+    <span class="code-comment"># Lire toutes les lignes dans une liste</span>
+    f.seek(<span class="code-number">0</span>)
+    lignes = f.readlines()</code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Écriture de fichiers</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-comment"># Écrire (écrase le fichier)</span>
+<span class="code-keyword">with</span> <span class="code-builtin">open</span>(<span class="code-string">"sortie.txt"</span>, <span class="code-string">"w"</span>, encoding=<span class="code-string">"utf-8"</span>) <span class="code-keyword">as</span> f:
+    f.write(<span class="code-string">"Première ligne\n"</span>)
+    f.write(<span class="code-string">"Deuxième ligne\n"</span>)
+
+<span class="code-comment"># Ajouter à la fin</span>
+<span class="code-keyword">with</span> <span class="code-builtin">open</span>(<span class="code-string">"sortie.txt"</span>, <span class="code-string">"a"</span>, encoding=<span class="code-string">"utf-8"</span>) <span class="code-keyword">as</span> f:
+    f.write(<span class="code-string">"Nouvelle ligne ajoutée\n"</span>)
+
+<span class="code-comment"># Écrire plusieurs lignes</span>
+lignes = [<span class="code-string">"Ligne 1\n"</span>, <span class="code-string">"Ligne 2\n"</span>, <span class="code-string">"Ligne 3\n"</span>]
+<span class="code-keyword">with</span> <span class="code-builtin">open</span>(<span class="code-string">"sortie.txt"</span>, <span class="code-string">"w"</span>) <span class="code-keyword">as</span> f:
+    f.writelines(lignes)</code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Modes d'ouverture</h3>
+                            <ul>
+                                <li><code>'r'</code> - Lecture (défaut)</li>
+                                <li><code>'w'</code> - Écriture (écrase)</li>
+                                <li><code>'a'</code> - Ajout (append)</li>
+                                <li><code>'x'</code> - Création exclusive</li>
+                                <li><code>'b'</code> - Mode binaire (ex: <code>'rb'</code>, <code>'wb'</code>)</li>
+                                <li><code>'+'</code> - Lecture et écriture (ex: <code>'r+'</code>)</li>
+                            </ul>
+
+                            <h3>Travailler avec CSV</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">import</span> csv
+
+<span class="code-comment"># Lire un fichier CSV</span>
+<span class="code-keyword">with</span> <span class="code-builtin">open</span>(<span class="code-string">"donnees.csv"</span>, <span class="code-string">"r"</span>, newline=<span class="code-string">""</span>) <span class="code-keyword">as</span> f:
+    lecteur = csv.reader(f)
+    <span class="code-keyword">for</span> ligne <span class="code-keyword">in</span> lecteur:
+        <span class="code-builtin">print</span>(ligne)
+
+<span class="code-comment"># Lire avec en-têtes (DictReader)</span>
+<span class="code-keyword">with</span> <span class="code-builtin">open</span>(<span class="code-string">"donnees.csv"</span>, <span class="code-string">"r"</span>, newline=<span class="code-string">""</span>) <span class="code-keyword">as</span> f:
+    lecteur = csv.DictReader(f)
+    <span class="code-keyword">for</span> ligne <span class="code-keyword">in</span> lecteur:
+        <span class="code-builtin">print</span>(ligne[<span class="code-string">"nom"</span>], ligne[<span class="code-string">"age"</span>])
+
+<span class="code-comment"># Écrire un fichier CSV</span>
+donnees = [[<span class="code-string">"nom"</span>, <span class="code-string">"age"</span>], [<span class="code-string">"Alice"</span>, <span class="code-number">25</span>], [<span class="code-string">"Bob"</span>, <span class="code-number">30</span>]]
+<span class="code-keyword">with</span> <span class="code-builtin">open</span>(<span class="code-string">"sortie.csv"</span>, <span class="code-string">"w"</span>, newline=<span class="code-string">""</span>) <span class="code-keyword">as</span> f:
+    ecrivain = csv.writer(f)
+    ecrivain.writerows(donnees)</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Chapter 5: OOP Basics -->
+                    <article class="chapter" id="chapter-5">
+                        <header class="chapter__header">
+                            <span class="chapter__number">Chapitre 5</span>
+                            <h2 class="chapter__title">Programmation Orientée Objet (POO)</h2>
+                        </header>
+                        <div class="chapter__content">
+                            <h3>Classes et objets</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">class</span> <span class="code-function">Personne</span>:
+    <span class="code-string">"""Représente une personne"""</span>
+    
+    <span class="code-comment"># Attribut de classe (partagé par toutes les instances)</span>
+    espece = <span class="code-string">"Homo sapiens"</span>
+    
+    <span class="code-comment"># Constructeur</span>
+    <span class="code-keyword">def</span> <span class="code-function">__init__</span>(self, nom, age):
+        <span class="code-comment"># Attributs d'instance</span>
+        self.nom = nom
+        self.age = age
+    
+    <span class="code-comment"># Méthode d'instance</span>
+    <span class="code-keyword">def</span> <span class="code-function">se_presenter</span>(self):
+        <span class="code-keyword">return</span> <span class="code-string">f"Je suis {self.nom}, j'ai {self.age} ans"</span>
+    
+    <span class="code-comment"># Méthode avec paramètre</span>
+    <span class="code-keyword">def</span> <span class="code-function">anniversaire</span>(self):
+        self.age += <span class="code-number">1</span>
+        <span class="code-builtin">print</span>(<span class="code-string">f"Joyeux anniversaire ! {self.nom} a maintenant {self.age} ans"</span>)
+
+<span class="code-comment"># Créer des objets (instances)</span>
+alice = Personne(<span class="code-string">"Alice"</span>, <span class="code-number">25</span>)
+bob = Personne(<span class="code-string">"Bob"</span>, <span class="code-number">30</span>)
+
+<span class="code-comment"># Utiliser les méthodes</span>
+<span class="code-builtin">print</span>(alice.se_presenter())  <span class="code-comment"># Je suis Alice, j'ai 25 ans</span>
+alice.anniversaire()  <span class="code-comment"># Joyeux anniversaire ! Alice a maintenant 26 ans</span>
+
+<span class="code-comment"># Accéder aux attributs</span>
+<span class="code-builtin">print</span>(bob.nom)     <span class="code-comment"># Bob</span>
+<span class="code-builtin">print</span>(bob.espece)  <span class="code-comment"># Homo sapiens</span></code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Méthodes spéciales (Dunder methods)</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">class</span> <span class="code-function">Livre</span>:
+    <span class="code-keyword">def</span> <span class="code-function">__init__</span>(self, titre, auteur, pages):
+        self.titre = titre
+        self.auteur = auteur
+        self.pages = pages
+    
+    <span class="code-comment"># Représentation en chaîne (pour print)</span>
+    <span class="code-keyword">def</span> <span class="code-function">__str__</span>(self):
+        <span class="code-keyword">return</span> <span class="code-string">f"{self.titre} par {self.auteur}"</span>
+    
+    <span class="code-comment"># Représentation technique (pour debug)</span>
+    <span class="code-keyword">def</span> <span class="code-function">__repr__</span>(self):
+        <span class="code-keyword">return</span> <span class="code-string">f"Livre('{self.titre}', '{self.auteur}', {self.pages})"</span>
+    
+    <span class="code-comment"># Longueur</span>
+    <span class="code-keyword">def</span> <span class="code-function">__len__</span>(self):
+        <span class="code-keyword">return</span> self.pages
+    
+    <span class="code-comment"># Comparaison</span>
+    <span class="code-keyword">def</span> <span class="code-function">__eq__</span>(self, other):
+        <span class="code-keyword">return</span> self.titre == other.titre <span class="code-keyword">and</span> self.auteur == other.auteur
+
+livre = Livre(<span class="code-string">"Python pour tous"</span>, <span class="code-string">"Jean Dupont"</span>, <span class="code-number">300</span>)
+<span class="code-builtin">print</span>(livre)       <span class="code-comment"># Python pour tous par Jean Dupont</span>
+<span class="code-builtin">print</span>(<span class="code-builtin">len</span>(livre))  <span class="code-comment"># 300</span></code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Encapsulation</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">class</span> <span class="code-function">CompteBancaire</span>:
+    <span class="code-keyword">def</span> <span class="code-function">__init__</span>(self, titulaire, solde_initial):
+        self.titulaire = titulaire
+        self._solde = solde_initial  <span class="code-comment"># Convention: protégé (_)</span>
+        self.__code_secret = <span class="code-string">"1234"</span>  <span class="code-comment"># Privé (__)</span>
+    
+    <span class="code-keyword">def</span> <span class="code-function">deposer</span>(self, montant):
+        <span class="code-keyword">if</span> montant > <span class="code-number">0</span>:
+            self._solde += montant
+            <span class="code-keyword">return</span> <span class="code-keyword">True</span>
+        <span class="code-keyword">return</span> <span class="code-keyword">False</span>
+    
+    <span class="code-keyword">def</span> <span class="code-function">retirer</span>(self, montant):
+        <span class="code-keyword">if</span> <span class="code-number">0</span> < montant <= self._solde:
+            self._solde -= montant
+            <span class="code-keyword">return</span> <span class="code-keyword">True</span>
+        <span class="code-keyword">return</span> <span class="code-keyword">False</span>
+    
+    <span class="code-keyword">def</span> <span class="code-function">consulter_solde</span>(self):
+        <span class="code-keyword">return</span> self._solde
+
+compte = CompteBancaire(<span class="code-string">"Alice"</span>, <span class="code-number">1000</span>)
+compte.deposer(<span class="code-number">500</span>)
+<span class="code-builtin">print</span>(compte.consulter_solde())  <span class="code-comment"># 1500</span></code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Chapter 6: Standard Library -->
+                    <article class="chapter" id="chapter-6">
+                        <header class="chapter__header">
+                            <span class="chapter__number">Chapitre 6</span>
+                            <h2 class="chapter__title">Bibliothèques standard utiles</h2>
+                        </header>
+                        <div class="chapter__content">
+                            <h3>os et shutil - Système de fichiers</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">import</span> os
+<span class="code-keyword">import</span> shutil
+
+<span class="code-comment"># Répertoire courant</span>
+<span class="code-builtin">print</span>(os.getcwd())
+
+<span class="code-comment"># Lister les fichiers</span>
+<span class="code-builtin">print</span>(os.listdir(<span class="code-string">"."</span>))
+
+<span class="code-comment"># Créer un dossier</span>
+os.makedirs(<span class="code-string">"nouveau_dossier"</span>, exist_ok=<span class="code-keyword">True</span>)
+
+<span class="code-comment"># Vérifier si un fichier existe</span>
+<span class="code-keyword">if</span> os.path.exists(<span class="code-string">"fichier.txt"</span>):
+    <span class="code-builtin">print</span>(<span class="code-string">"Le fichier existe"</span>)
+
+<span class="code-comment"># Copier un fichier</span>
+shutil.copy(<span class="code-string">"source.txt"</span>, <span class="code-string">"destination.txt"</span>)
+
+<span class="code-comment"># Supprimer un dossier et son contenu</span>
+shutil.rmtree(<span class="code-string">"dossier_a_supprimer"</span>)</code></pre>
+                                </div>
+                            </div>
+
+                            <h3>datetime - Dates et heures</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">from</span> datetime <span class="code-keyword">import</span> datetime, date, timedelta
+
+<span class="code-comment"># Date et heure actuelles</span>
+maintenant = datetime.now()
+<span class="code-builtin">print</span>(maintenant)  <span class="code-comment"># 2024-01-15 14:30:25.123456</span>
+
+<span class="code-comment"># Formater une date</span>
+<span class="code-builtin">print</span>(maintenant.strftime(<span class="code-string">"%d/%m/%Y %H:%M"</span>))  <span class="code-comment"># 15/01/2024 14:30</span>
+
+<span class="code-comment"># Créer une date</span>
+anniversaire = date(<span class="code-number">1990</span>, <span class="code-number">5</span>, <span class="code-number">15</span>)
+
+<span class="code-comment"># Calculer une différence</span>
+delta = timedelta(days=<span class="code-number">7</span>)
+semaine_prochaine = maintenant + delta</code></pre>
+                                </div>
+                            </div>
+
+                            <h3>random - Nombres aléatoires</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">import</span> random
+
+<span class="code-comment"># Entier aléatoire</span>
+<span class="code-builtin">print</span>(random.randint(<span class="code-number">1</span>, <span class="code-number">100</span>))
+
+<span class="code-comment"># Float aléatoire</span>
+<span class="code-builtin">print</span>(random.random())  <span class="code-comment"># Entre 0 et 1</span>
+<span class="code-builtin">print</span>(random.uniform(<span class="code-number">1.5</span>, <span class="code-number">6.5</span>))
+
+<span class="code-comment"># Choix aléatoire</span>
+couleurs = [<span class="code-string">"rouge"</span>, <span class="code-string">"vert"</span>, <span class="code-string">"bleu"</span>]
+<span class="code-builtin">print</span>(random.choice(couleurs))
+
+<span class="code-comment"># Mélanger une liste</span>
+random.shuffle(couleurs)
+
+<span class="code-comment"># Échantillon</span>
+<span class="code-builtin">print</span>(random.sample(<span class="code-builtin">range</span>(<span class="code-number">100</span>), <span class="code-number">5</span>))</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Chapter 7: Advanced Exceptions -->
+                    <article class="chapter" id="chapter-7">
+                        <header class="chapter__header">
+                            <span class="chapter__number">Chapitre 7</span>
+                            <h2 class="chapter__title">Gestion avancée des exceptions</h2>
+                        </header>
+                        <div class="chapter__content">
+                            <h3>Créer ses propres exceptions</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">class</span> <span class="code-function">SoldeInsuffisantError</span>(Exception):
+    <span class="code-string">"""Exception levée quand le solde est insuffisant"""</span>
+    <span class="code-keyword">def</span> <span class="code-function">__init__</span>(self, solde, montant):
+        self.solde = solde
+        self.montant = montant
+        self.message = <span class="code-string">f"Solde insuffisant: {solde}€ disponible, {montant}€ demandé"</span>
+        <span class="code-builtin">super</span>().__init__(self.message)
+
+<span class="code-keyword">class</span> <span class="code-function">Compte</span>:
+    <span class="code-keyword">def</span> <span class="code-function">__init__</span>(self, solde):
+        self.solde = solde
+    
+    <span class="code-keyword">def</span> <span class="code-function">retirer</span>(self, montant):
+        <span class="code-keyword">if</span> montant > self.solde:
+            <span class="code-keyword">raise</span> SoldeInsuffisantError(self.solde, montant)
+        self.solde -= montant
+
+<span class="code-comment"># Utilisation</span>
+<span class="code-keyword">try</span>:
+    compte = Compte(<span class="code-number">100</span>)
+    compte.retirer(<span class="code-number">150</span>)
+<span class="code-keyword">except</span> SoldeInsuffisantError <span class="code-keyword">as</span> e:
+    <span class="code-builtin">print</span>(e.message)</code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Lever des exceptions</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">def</span> <span class="code-function">valider_age</span>(age):
+    <span class="code-keyword">if</span> <span class="code-keyword">not</span> <span class="code-builtin">isinstance</span>(age, <span class="code-builtin">int</span>):
+        <span class="code-keyword">raise</span> TypeError(<span class="code-string">"L'âge doit être un entier"</span>)
+    <span class="code-keyword">if</span> age < <span class="code-number">0</span>:
+        <span class="code-keyword">raise</span> ValueError(<span class="code-string">"L'âge ne peut pas être négatif"</span>)
+    <span class="code-keyword">if</span> age > <span class="code-number">150</span>:
+        <span class="code-keyword">raise</span> ValueError(<span class="code-string">"L'âge semble irréaliste"</span>)
+    <span class="code-keyword">return</span> <span class="code-keyword">True</span>
+
+<span class="code-comment"># Re-lever une exception</span>
+<span class="code-keyword">try</span>:
+    valider_age(-<span class="code-number">5</span>)
+<span class="code-keyword">except</span> ValueError:
+    <span class="code-builtin">print</span>(<span class="code-string">"Erreur détectée, journalisation..."</span>)
+    <span class="code-keyword">raise</span>  <span class="code-comment"># Re-lève l'exception</span></code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Chapter 8: Virtual Environments -->
+                    <article class="chapter" id="chapter-8">
+                        <header class="chapter__header">
+                            <span class="chapter__number">Chapitre 8</span>
+                            <h2 class="chapter__title">Environnements virtuels</h2>
+                        </header>
+                        <div class="chapter__content">
+                            <h3>Pourquoi utiliser des environnements virtuels ?</h3>
+                            <p>
+                                Les environnements virtuels permettent d'isoler les dépendances de chaque projet, 
+                                évitant ainsi les conflits de versions entre différents projets.
+                            </p>
+
+                            <h3>Créer et utiliser un environnement virtuel</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Terminal</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code># Créer un environnement virtuel
+python -m venv mon_env
+
+# Activer (Windows)
+mon_env\Scripts\activate
+
+# Activer (macOS/Linux)
+source mon_env/bin/activate
+
+# Installer des packages
+pip install requests flask
+
+# Voir les packages installés
+pip list
+
+# Exporter les dépendances
+pip freeze > requirements.txt
+
+# Installer depuis requirements.txt
+pip install -r requirements.txt
+
+# Désactiver
+deactivate</code></pre>
+                                </div>
+                            </div>
+
+                            <div class="info-box info-box--tip">
+                                <div class="info-box__title">💡 Conseil</div>
+                                <div class="info-box__content">
+                                    Créez toujours un environnement virtuel pour chaque projet Python. 
+                                    Ajoutez <code>requirements.txt</code> à votre dépôt Git, mais pas le dossier de l'environnement virtuel 
+                                    (ajoutez-le à <code>.gitignore</code>).
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Chapter 9: Mini Projects -->
+                    <article class="chapter" id="chapter-9">
+                        <header class="chapter__header">
+                            <span class="chapter__number">Chapitre 9</span>
+                            <h2 class="chapter__title">Mini-projets pratiques</h2>
+                        </header>
+                        <div class="chapter__content">
+                            <h3>Projet 1 : Gestionnaire de tâches (To-Do List)</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">import</span> json
+<span class="code-keyword">from</span> datetime <span class="code-keyword">import</span> datetime
+
+<span class="code-keyword">class</span> <span class="code-function">GestionnaireTaches</span>:
+    <span class="code-keyword">def</span> <span class="code-function">__init__</span>(self, fichier=<span class="code-string">"taches.json"</span>):
+        self.fichier = fichier
+        self.taches = self.charger()
+    
+    <span class="code-keyword">def</span> <span class="code-function">charger</span>(self):
+        <span class="code-keyword">try</span>:
+            <span class="code-keyword">with</span> <span class="code-builtin">open</span>(self.fichier, <span class="code-string">"r"</span>) <span class="code-keyword">as</span> f:
+                <span class="code-keyword">return</span> json.load(f)
+        <span class="code-keyword">except</span> FileNotFoundError:
+            <span class="code-keyword">return</span> []
+    
+    <span class="code-keyword">def</span> <span class="code-function">sauvegarder</span>(self):
+        <span class="code-keyword">with</span> <span class="code-builtin">open</span>(self.fichier, <span class="code-string">"w"</span>) <span class="code-keyword">as</span> f:
+            json.dump(self.taches, f, indent=<span class="code-number">2</span>)
+    
+    <span class="code-keyword">def</span> <span class="code-function">ajouter</span>(self, titre, priorite=<span class="code-string">"normale"</span>):
+        tache = {
+            <span class="code-string">"id"</span>: <span class="code-builtin">len</span>(self.taches) + <span class="code-number">1</span>,
+            <span class="code-string">"titre"</span>: titre,
+            <span class="code-string">"priorite"</span>: priorite,
+            <span class="code-string">"terminee"</span>: <span class="code-keyword">False</span>,
+            <span class="code-string">"date_creation"</span>: datetime.now().isoformat()
+        }
+        self.taches.append(tache)
+        self.sauvegarder()
+        <span class="code-builtin">print</span>(<span class="code-string">f"Tâche ajoutée : {titre}"</span>)
+    
+    <span class="code-keyword">def</span> <span class="code-function">lister</span>(self):
+        <span class="code-keyword">for</span> t <span class="code-keyword">in</span> self.taches:
+            statut = <span class="code-string">"✓"</span> <span class="code-keyword">if</span> t[<span class="code-string">"terminee"</span>] <span class="code-keyword">else</span> <span class="code-string">"○"</span>
+            <span class="code-builtin">print</span>(<span class="code-string">f"{statut} [{t['id']}] {t['titre']} ({t['priorite']})"</span>)
+    
+    <span class="code-keyword">def</span> <span class="code-function">terminer</span>(self, id_tache):
+        <span class="code-keyword">for</span> t <span class="code-keyword">in</span> self.taches:
+            <span class="code-keyword">if</span> t[<span class="code-string">"id"</span>] == id_tache:
+                t[<span class="code-string">"terminee"</span>] = <span class="code-keyword">True</span>
+                self.sauvegarder()
+                <span class="code-builtin">print</span>(<span class="code-string">f"Tâche {id_tache} terminée !"</span>)
+                <span class="code-keyword">return</span>
+        <span class="code-builtin">print</span>(<span class="code-string">"Tâche non trouvée"</span>)
+
+<span class="code-comment"># Utilisation</span>
+gestionnaire = GestionnaireTaches()
+gestionnaire.ajouter(<span class="code-string">"Apprendre Python"</span>, <span class="code-string">"haute"</span>)
+gestionnaire.ajouter(<span class="code-string">"Faire les courses"</span>)
+gestionnaire.lister()
+gestionnaire.terminer(<span class="code-number">1</span>)</code></pre>
+                                </div>
+                            </div>
+
+                            <div class="info-box info-box--note">
+                                <div class="info-box__title">🎯 Bravo !</div>
+                                <div class="info-box__content">
+                                    Vous avez terminé le niveau Intermédiaire ! Vous maîtrisez maintenant la POO, les modules et la gestion de fichiers.
+                                    Continuez avec le <a href="advanced.html">niveau Avancé</a> pour découvrir les décorateurs, générateurs et APIs.
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Navigation -->
+                    <nav class="chapter-nav">
+                        <a href="beginner.html" class="chapter-nav__link chapter-nav__link--prev">
+                            <svg class="chapter-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M19 12H5M12 19l-7-7 7-7"/>
+                            </svg>
+                            <div>
+                                <span class="chapter-nav__label">Précédent</span>
+                                <span class="chapter-nav__title">Niveau Débutant</span>
+                            </div>
+                        </a>
+                        <a href="advanced.html" class="chapter-nav__link chapter-nav__link--next">
+                            <div>
+                                <span class="chapter-nav__label">Suivant</span>
+                                <span class="chapter-nav__title">Niveau Avancé</span>
+                            </div>
+                            <svg class="chapter-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__bottom">
+                <p class="footer__copyright">© 2024 Learn Python. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

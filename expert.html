@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Niveau Expert Python - Concurrence, optimisation, packages, web frameworks et machine learning.">
+    <title>Niveau Expert | Learn Python</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="course-page">
+    <div class="progress-bar"><div class="progress-bar__fill"></div></div>
+
+    <header class="header scrolled" id="header">
+        <nav class="nav container">
+            <a href="index.html" class="nav__logo">
+                <span class="logo__icon">🐍</span>
+                <span class="logo__text">Learn<span class="text-accent">Python</span></span>
+            </a>
+            <div class="nav__menu" id="nav-menu">
+                <ul class="nav__list">
+                    <li class="nav__item"><a href="index.html" class="nav__link">Accueil</a></li>
+                    <li class="nav__item"><a href="beginner.html" class="nav__link">🟢 Débutant</a></li>
+                    <li class="nav__item"><a href="intermediate.html" class="nav__link">🟡 Intermédiaire</a></li>
+                    <li class="nav__item"><a href="advanced.html" class="nav__link">🔵 Avancé</a></li>
+                    <li class="nav__item"><a href="expert.html" class="nav__link active">🔴 Expert</a></li>
+                </ul>
+                <button class="nav__close" id="nav-close"><span>&times;</span></button>
+            </div>
+            <button class="nav__toggle" id="nav-toggle"><span class="hamburger"></span></button>
+        </nav>
+    </header>
+
+    <main class="main">
+        <section class="course-hero course-hero--expert">
+            <div class="course-hero__bg"></div>
+            <div class="container">
+                <div class="course-hero__content">
+                    <span class="course-hero__badge">🔴 Niveau Expert</span>
+                    <h1 class="course-hero__title">Python Expert</h1>
+                    <p class="course-hero__description">
+                        Atteignez la maîtrise complète de Python : programmation asynchrone, métaclasses, 
+                        optimisation des performances, création de packages, développement web et introduction au machine learning.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <div class="container">
+            <div class="course-layout">
+                <aside class="course-sidebar">
+                    <h3 class="course-sidebar__title">Chapitres</h3>
+                    <nav class="course-sidebar__nav">
+                        <ul class="course-sidebar__list">
+                            <li><a href="#chapter-1" class="course-sidebar__link active">1. Métaclasses</a></li>
+                            <li><a href="#chapter-2" class="course-sidebar__link">2. Programmation asynchrone</a></li>
+                            <li><a href="#chapter-3" class="course-sidebar__link">3. Multiprocessing</a></li>
+                            <li><a href="#chapter-4" class="course-sidebar__link">4. Optimisation</a></li>
+                            <li><a href="#chapter-5" class="course-sidebar__link">5. Créer un package</a></li>
+                            <li><a href="#chapter-6" class="course-sidebar__link">6. Design Patterns</a></li>
+                            <li><a href="#chapter-7" class="course-sidebar__link">7. Web avec Flask</a></li>
+                            <li><a href="#chapter-8" class="course-sidebar__link">8. Web avec FastAPI</a></li>
+                            <li><a href="#chapter-9" class="course-sidebar__link">9. Introduction au ML</a></li>
+                        </ul>
+                    </nav>
+                </aside>
+
+                <div class="course-content">
+                    
+                    <!-- Chapter 1: Metaclasses -->
+                    <article class="chapter" id="chapter-1">
+                        <header class="chapter__header">
+                            <span class="chapter__number">Chapitre 1</span>
+                            <h2 class="chapter__title">Métaclasses</h2>
+                        </header>
+                        <div class="chapter__content">
+                            <h3>Comprendre les métaclasses</h3>
+                            <p>
+                                En Python, tout est objet, y compris les classes. Une métaclasse est la "classe d'une classe" 
+                                - elle définit comment une classe se comporte.
+                            </p>
+
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-comment"># type est la métaclasse par défaut</span>
+<span class="code-keyword">class</span> <span class="code-function">MaClasse</span>:
+    <span class="code-keyword">pass</span>
+
+<span class="code-builtin">print</span>(<span class="code-builtin">type</span>(MaClasse))  <span class="code-comment"># &lt;class 'type'&gt;</span>
+
+<span class="code-comment"># Créer une classe dynamiquement avec type</span>
+MaClasseDynamique = <span class="code-builtin">type</span>(
+    <span class="code-string">"MaClasseDynamique"</span>,  <span class="code-comment"># Nom</span>
+    (),                     <span class="code-comment"># Classes parentes</span>
+    {<span class="code-string">"x"</span>: <span class="code-number">10</span>, <span class="code-string">"afficher"</span>: <span class="code-keyword">lambda</span> self: <span class="code-builtin">print</span>(self.x)}
+)
+
+obj = MaClasseDynamique()
+obj.afficher()  <span class="code-comment"># 10</span></code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Créer une métaclasse personnalisée</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">class</span> <span class="code-function">SingletonMeta</span>(<span class="code-builtin">type</span>):
+    <span class="code-string">"""Métaclasse qui transforme une classe en Singleton"""</span>
+    _instances = {}
+    
+    <span class="code-keyword">def</span> <span class="code-function">__call__</span>(cls, *args, **kwargs):
+        <span class="code-keyword">if</span> cls <span class="code-keyword">not in</span> cls._instances:
+            cls._instances[cls] = <span class="code-builtin">super</span>().__call__(*args, **kwargs)
+        <span class="code-keyword">return</span> cls._instances[cls]
+
+<span class="code-keyword">class</span> <span class="code-function">Database</span>(metaclass=SingletonMeta):
+    <span class="code-keyword">def</span> <span class="code-function">__init__</span>(self):
+        self.connection = <span class="code-string">"Connected"</span>
+        <span class="code-builtin">print</span>(<span class="code-string">"Database initialized"</span>)
+
+<span class="code-comment"># Test du Singleton</span>
+db1 = Database()  <span class="code-comment"># Database initialized</span>
+db2 = Database()  <span class="code-comment"># Pas d'affichage - même instance</span>
+<span class="code-builtin">print</span>(db1 <span class="code-keyword">is</span> db2)  <span class="code-comment"># True</span></code></pre>
+                                </div>
+                            </div>
+
+                            <h3>__new__ vs __init__ dans les métaclasses</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">class</span> <span class="code-function">UpperAttrMeta</span>(<span class="code-builtin">type</span>):
+    <span class="code-string">"""Métaclasse qui met tous les attributs en majuscules"""</span>
+    
+    <span class="code-keyword">def</span> <span class="code-function">__new__</span>(mcs, name, bases, namespace):
+        uppercase_attrs = {}
+        <span class="code-keyword">for</span> key, val <span class="code-keyword">in</span> namespace.items():
+            <span class="code-keyword">if</span> <span class="code-keyword">not</span> key.startswith(<span class="code-string">"_"</span>):
+                uppercase_attrs[key.upper()] = val
+            <span class="code-keyword">else</span>:
+                uppercase_attrs[key] = val
+        <span class="code-keyword">return</span> <span class="code-builtin">super</span>().__new__(mcs, name, bases, uppercase_attrs)
+
+<span class="code-keyword">class</span> <span class="code-function">MaClasse</span>(metaclass=UpperAttrMeta):
+    nom = <span class="code-string">"test"</span>
+    valeur = <span class="code-number">42</span>
+
+<span class="code-builtin">print</span>(<span class="code-builtin">hasattr</span>(MaClasse, <span class="code-string">"NOM"</span>))    <span class="code-comment"># True</span>
+<span class="code-builtin">print</span>(<span class="code-builtin">hasattr</span>(MaClasse, <span class="code-string">"nom"</span>))    <span class="code-comment"># False</span>
+<span class="code-builtin">print</span>(MaClasse.VALEUR)           <span class="code-comment"># 42</span></code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Chapter 2: Async -->
+                    <article class="chapter" id="chapter-2">
+                        <header class="chapter__header">
+                            <span class="chapter__number">Chapitre 2</span>
+                            <h2 class="chapter__title">Programmation asynchrone</h2>
+                        </header>
+                        <div class="chapter__content">
+                            <h3>async/await</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">import</span> asyncio
+
+<span class="code-keyword">async</span> <span class="code-keyword">def</span> <span class="code-function">tache</span>(nom, duree):
+    <span class="code-builtin">print</span>(<span class="code-string">f"{nom}: Début"</span>)
+    <span class="code-keyword">await</span> asyncio.sleep(duree)  <span class="code-comment"># Simulation d'une opération I/O</span>
+    <span class="code-builtin">print</span>(<span class="code-string">f"{nom}: Fin après {duree}s"</span>)
+    <span class="code-keyword">return</span> <span class="code-string">f"Résultat de {nom}"</span>
+
+<span class="code-keyword">async</span> <span class="code-keyword">def</span> <span class="code-function">main</span>():
+    <span class="code-comment"># Exécution séquentielle</span>
+    <span class="code-keyword">await</span> tache(<span class="code-string">"A"</span>, <span class="code-number">2</span>)
+    <span class="code-keyword">await</span> tache(<span class="code-string">"B"</span>, <span class="code-number">1</span>)
+    
+    <span class="code-comment"># Exécution parallèle</span>
+    resultats = <span class="code-keyword">await</span> asyncio.gather(
+        tache(<span class="code-string">"C"</span>, <span class="code-number">2</span>),
+        tache(<span class="code-string">"D"</span>, <span class="code-number">1</span>),
+        tache(<span class="code-string">"E"</span>, <span class="code-number">3</span>)
+    )
+    <span class="code-builtin">print</span>(resultats)
+
+<span class="code-comment"># Exécuter</span>
+asyncio.run(main())</code></pre>
+                                </div>
+                            </div>
+
+                            <h3>aiohttp - Requêtes HTTP asynchrones</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">import</span> aiohttp
+<span class="code-keyword">import</span> asyncio
+
+<span class="code-keyword">async</span> <span class="code-keyword">def</span> <span class="code-function">fetch</span>(session, url):
+    <span class="code-keyword">async</span> <span class="code-keyword">with</span> session.get(url) <span class="code-keyword">as</span> response:
+        <span class="code-keyword">return</span> <span class="code-keyword">await</span> response.json()
+
+<span class="code-keyword">async</span> <span class="code-keyword">def</span> <span class="code-function">main</span>():
+    urls = [
+        <span class="code-string">"https://api.github.com/users/python"</span>,
+        <span class="code-string">"https://api.github.com/users/django"</span>,
+        <span class="code-string">"https://api.github.com/users/flask"</span>
+    ]
+    
+    <span class="code-keyword">async</span> <span class="code-keyword">with</span> aiohttp.ClientSession() <span class="code-keyword">as</span> session:
+        tasks = [fetch(session, url) <span class="code-keyword">for</span> url <span class="code-keyword">in</span> urls]
+        results = <span class="code-keyword">await</span> asyncio.gather(*tasks)
+        <span class="code-keyword">for</span> result <span class="code-keyword">in</span> results:
+            <span class="code-builtin">print</span>(result[<span class="code-string">"login"</span>])
+
+asyncio.run(main())</code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Générateurs asynchrones</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">async</span> <span class="code-keyword">def</span> <span class="code-function">async_range</span>(start, stop):
+    <span class="code-keyword">for</span> i <span class="code-keyword">in</span> <span class="code-builtin">range</span>(start, stop):
+        <span class="code-keyword">await</span> asyncio.sleep(<span class="code-number">0.1</span>)
+        <span class="code-keyword">yield</span> i
+
+<span class="code-keyword">async</span> <span class="code-keyword">def</span> <span class="code-function">main</span>():
+    <span class="code-keyword">async</span> <span class="code-keyword">for</span> num <span class="code-keyword">in</span> async_range(<span class="code-number">0</span>, <span class="code-number">5</span>):
+        <span class="code-builtin">print</span>(num)
+
+asyncio.run(main())</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Chapter 3: Multiprocessing -->
+                    <article class="chapter" id="chapter-3">
+                        <header class="chapter__header">
+                            <span class="chapter__number">Chapitre 3</span>
+                            <h2 class="chapter__title">Multiprocessing et Threading</h2>
+                        </header>
+                        <div class="chapter__content">
+                            <h3>Threading vs Multiprocessing</h3>
+                            <ul>
+                                <li><strong>Threading</strong> : Pour les tâches I/O-bound (réseau, fichiers)</li>
+                                <li><strong>Multiprocessing</strong> : Pour les tâches CPU-bound (calculs)</li>
+                            </ul>
+
+                            <h3>ThreadPoolExecutor</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">from</span> concurrent.futures <span class="code-keyword">import</span> ThreadPoolExecutor, as_completed
+<span class="code-keyword">import</span> requests
+
+<span class="code-keyword">def</span> <span class="code-function">fetch_url</span>(url):
+    response = requests.get(url)
+    <span class="code-keyword">return</span> <span class="code-string">f"{url}: {response.status_code}"</span>
+
+urls = [
+    <span class="code-string">"https://www.google.com"</span>,
+    <span class="code-string">"https://www.github.com"</span>,
+    <span class="code-string">"https://www.python.org"</span>,
+]
+
+<span class="code-comment"># Exécution parallèle avec pool de threads</span>
+<span class="code-keyword">with</span> ThreadPoolExecutor(max_workers=<span class="code-number">5</span>) <span class="code-keyword">as</span> executor:
+    futures = {executor.submit(fetch_url, url): url <span class="code-keyword">for</span> url <span class="code-keyword">in</span> urls}
+    
+    <span class="code-keyword">for</span> future <span class="code-keyword">in</span> as_completed(futures):
+        <span class="code-builtin">print</span>(future.result())</code></pre>
+                                </div>
+                            </div>
+
+                            <h3>ProcessPoolExecutor</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">from</span> concurrent.futures <span class="code-keyword">import</span> ProcessPoolExecutor
+<span class="code-keyword">import</span> math
+
+<span class="code-keyword">def</span> <span class="code-function">calculer_factorielle</span>(n):
+    <span class="code-keyword">return</span> math.factorial(n)
+
+<span class="code-keyword">if</span> __name__ == <span class="code-string">"__main__"</span>:
+    nombres = [<span class="code-number">10000</span>, <span class="code-number">20000</span>, <span class="code-number">30000</span>, <span class="code-number">40000</span>]
+    
+    <span class="code-keyword">with</span> ProcessPoolExecutor() <span class="code-keyword">as</span> executor:
+        resultats = <span class="code-builtin">list</span>(executor.map(calculer_factorielle, nombres))
+        
+    <span class="code-keyword">for</span> n, r <span class="code-keyword">in</span> <span class="code-builtin">zip</span>(nombres, resultats):
+        <span class="code-builtin">print</span>(<span class="code-string">f"{n}! a {len(str(r))} chiffres"</span>)</code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Multiprocessing avec Queue</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">from</span> multiprocessing <span class="code-keyword">import</span> Process, Queue
+
+<span class="code-keyword">def</span> <span class="code-function">worker</span>(q, n):
+    result = <span class="code-builtin">sum</span>(<span class="code-builtin">range</span>(n))
+    q.put(result)
+
+<span class="code-keyword">if</span> __name__ == <span class="code-string">"__main__"</span>:
+    q = Queue()
+    processes = []
+    
+    <span class="code-keyword">for</span> n <span class="code-keyword">in</span> [<span class="code-number">1000000</span>, <span class="code-number">2000000</span>, <span class="code-number">3000000</span>]:
+        p = Process(target=worker, args=(q, n))
+        processes.append(p)
+        p.start()
+    
+    <span class="code-keyword">for</span> p <span class="code-keyword">in</span> processes:
+        p.join()
+    
+    <span class="code-keyword">while</span> <span class="code-keyword">not</span> q.empty():
+        <span class="code-builtin">print</span>(q.get())</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Chapter 4: Optimization -->
+                    <article class="chapter" id="chapter-4">
+                        <header class="chapter__header">
+                            <span class="chapter__number">Chapitre 4</span>
+                            <h2 class="chapter__title">Optimisation des performances</h2>
+                        </header>
+                        <div class="chapter__content">
+                            <h3>Profiling avec cProfile</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">import</span> cProfile
+<span class="code-keyword">import</span> pstats
+
+<span class="code-keyword">def</span> <span class="code-function">fonction_a_profiler</span>():
+    total = <span class="code-number">0</span>
+    <span class="code-keyword">for</span> i <span class="code-keyword">in</span> <span class="code-builtin">range</span>(<span class="code-number">1000000</span>):
+        total += i ** <span class="code-number">2</span>
+    <span class="code-keyword">return</span> total
+
+<span class="code-comment"># Profiler</span>
+profiler = cProfile.Profile()
+profiler.enable()
+
+fonction_a_profiler()
+
+profiler.disable()
+stats = pstats.Stats(profiler).sort_stats(<span class="code-string">"cumtime"</span>)
+stats.print_stats(<span class="code-number">10</span>)
+
+<span class="code-comment"># Ou en ligne de commande:</span>
+<span class="code-comment"># python -m cProfile -s cumtime mon_script.py</span></code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Slots pour économiser la mémoire</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">import</span> sys
+
+<span class="code-keyword">class</span> <span class="code-function">PointNormal</span>:
+    <span class="code-keyword">def</span> <span class="code-function">__init__</span>(self, x, y):
+        self.x = x
+        self.y = y
+
+<span class="code-keyword">class</span> <span class="code-function">PointSlots</span>:
+    __slots__ = [<span class="code-string">'x'</span>, <span class="code-string">'y'</span>]
+    
+    <span class="code-keyword">def</span> <span class="code-function">__init__</span>(self, x, y):
+        self.x = x
+        self.y = y
+
+<span class="code-comment"># Comparaison mémoire</span>
+p1 = PointNormal(<span class="code-number">1</span>, <span class="code-number">2</span>)
+p2 = PointSlots(<span class="code-number">1</span>, <span class="code-number">2</span>)
+
+<span class="code-builtin">print</span>(sys.getsizeof(p1.__dict__))  <span class="code-comment"># ~104 bytes</span>
+<span class="code-comment"># p2 n'a pas de __dict__, économie de mémoire</span></code></pre>
+                                </div>
+                            </div>
+
+                            <h3>lru_cache pour le memoization</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">from</span> functools <span class="code-keyword">import</span> lru_cache
+<span class="code-keyword">import</span> time
+
+@lru_cache(maxsize=<span class="code-number">128</span>)
+<span class="code-keyword">def</span> <span class="code-function">fibonacci</span>(n):
+    <span class="code-keyword">if</span> n < <span class="code-number">2</span>:
+        <span class="code-keyword">return</span> n
+    <span class="code-keyword">return</span> fibonacci(n - <span class="code-number">1</span>) + fibonacci(n - <span class="code-number">2</span>)
+
+<span class="code-comment"># Sans cache: très lent pour n > 35</span>
+<span class="code-comment"># Avec cache: instantané même pour n = 100</span>
+start = time.time()
+result = fibonacci(<span class="code-number">100</span>)
+<span class="code-builtin">print</span>(<span class="code-string">f"Résultat: {result}"</span>)
+<span class="code-builtin">print</span>(<span class="code-string">f"Temps: {time.time() - start:.6f}s"</span>)
+
+<span class="code-comment"># Statistiques du cache</span>
+<span class="code-builtin">print</span>(fibonacci.cache_info())</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Chapter 5: Packaging -->
+                    <article class="chapter" id="chapter-5">
+                        <header class="chapter__header">
+                            <span class="chapter__number">Chapitre 5</span>
+                            <h2 class="chapter__title">Créer et publier un package</h2>
+                        </header>
+                        <div class="chapter__content">
+                            <h3>Structure d'un package</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Structure</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code>mon_package/
+├── pyproject.toml
+├── README.md
+├── LICENSE
+├── src/
+│   └── mon_package/
+│       ├── __init__.py
+│       ├── core.py
+│       └── utils.py
+└── tests/
+    ├── __init__.py
+    └── test_core.py</code></pre>
+                                </div>
+                            </div>
+
+                            <h3>pyproject.toml moderne</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">TOML</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code>[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mon-package"
+version = "0.1.0"
+description = "Description de mon package"
+readme = "README.md"
+license = {file = "LICENSE"}
+authors = [{name = "Votre Nom", email = "email@example.com"}]
+requires-python = ">=3.8"
+dependencies = [
+    "requests>=2.25.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "black",
+    "mypy",
+]
+
+[project.urls]
+Homepage = "https://github.com/user/mon-package"
+
+[project.scripts]
+mon-cli = "mon_package.cli:main"</code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Publier sur PyPI</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Terminal</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code># Installer les outils
+pip install build twine
+
+# Construire le package
+python -m build
+
+# Vérifier le package
+twine check dist/*
+
+# Publier sur TestPyPI (test)
+twine upload --repository testpypi dist/*
+
+# Publier sur PyPI (production)
+twine upload dist/*</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Chapter 6: Design Patterns -->
+                    <article class="chapter" id="chapter-6">
+                        <header class="chapter__header">
+                            <span class="chapter__number">Chapitre 6</span>
+                            <h2 class="chapter__title">Design Patterns en Python</h2>
+                        </header>
+                        <div class="chapter__content">
+                            <h3>Factory Pattern</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">from</span> abc <span class="code-keyword">import</span> ABC, abstractmethod
+
+<span class="code-keyword">class</span> <span class="code-function">Animal</span>(ABC):
+    @abstractmethod
+    <span class="code-keyword">def</span> <span class="code-function">parler</span>(self): <span class="code-keyword">pass</span>
+
+<span class="code-keyword">class</span> <span class="code-function">Chien</span>(Animal):
+    <span class="code-keyword">def</span> <span class="code-function">parler</span>(self): <span class="code-keyword">return</span> <span class="code-string">"Wouf!"</span>
+
+<span class="code-keyword">class</span> <span class="code-function">Chat</span>(Animal):
+    <span class="code-keyword">def</span> <span class="code-function">parler</span>(self): <span class="code-keyword">return</span> <span class="code-string">"Miaou!"</span>
+
+<span class="code-keyword">class</span> <span class="code-function">AnimalFactory</span>:
+    @staticmethod
+    <span class="code-keyword">def</span> <span class="code-function">creer</span>(type_animal):
+        animals = {<span class="code-string">"chien"</span>: Chien, <span class="code-string">"chat"</span>: Chat}
+        <span class="code-keyword">if</span> type_animal <span class="code-keyword">in</span> animals:
+            <span class="code-keyword">return</span> animals[type_animal]()
+        <span class="code-keyword">raise</span> ValueError(<span class="code-string">f"Animal inconnu: {type_animal}"</span>)
+
+animal = AnimalFactory.creer(<span class="code-string">"chien"</span>)
+<span class="code-builtin">print</span>(animal.parler())  <span class="code-comment"># Wouf!</span></code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Observer Pattern</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">class</span> <span class="code-function">Subject</span>:
+    <span class="code-keyword">def</span> <span class="code-function">__init__</span>(self):
+        self._observers = []
+        self._state = <span class="code-keyword">None</span>
+    
+    <span class="code-keyword">def</span> <span class="code-function">attach</span>(self, observer):
+        self._observers.append(observer)
+    
+    <span class="code-keyword">def</span> <span class="code-function">detach</span>(self, observer):
+        self._observers.remove(observer)
+    
+    <span class="code-keyword">def</span> <span class="code-function">notify</span>(self):
+        <span class="code-keyword">for</span> observer <span class="code-keyword">in</span> self._observers:
+            observer.update(self._state)
+    
+    <span class="code-keyword">def</span> <span class="code-function">set_state</span>(self, state):
+        self._state = state
+        self.notify()
+
+<span class="code-keyword">class</span> <span class="code-function">Observer</span>:
+    <span class="code-keyword">def</span> <span class="code-function">__init__</span>(self, name):
+        self.name = name
+    
+    <span class="code-keyword">def</span> <span class="code-function">update</span>(self, state):
+        <span class="code-builtin">print</span>(<span class="code-string">f"{self.name} a reçu: {state}"</span>)
+
+subject = Subject()
+subject.attach(Observer(<span class="code-string">"Observer1"</span>))
+subject.attach(Observer(<span class="code-string">"Observer2"</span>))
+subject.set_state(<span class="code-string">"Nouveau message"</span>)</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Chapter 7: Flask -->
+                    <article class="chapter" id="chapter-7">
+                        <header class="chapter__header">
+                            <span class="chapter__number">Chapitre 7</span>
+                            <h2 class="chapter__title">Développement Web avec Flask</h2>
+                        </header>
+                        <div class="chapter__content">
+                            <h3>Application Flask de base</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python - app.py</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">from</span> flask <span class="code-keyword">import</span> Flask, jsonify, request
+
+app = Flask(__name__)
+
+<span class="code-comment"># Base de données simulée</span>
+utilisateurs = [
+    {<span class="code-string">"id"</span>: <span class="code-number">1</span>, <span class="code-string">"nom"</span>: <span class="code-string">"Alice"</span>},
+    {<span class="code-string">"id"</span>: <span class="code-number">2</span>, <span class="code-string">"nom"</span>: <span class="code-string">"Bob"</span>}
+]
+
+@app.route(<span class="code-string">"/"</span>)
+<span class="code-keyword">def</span> <span class="code-function">index</span>():
+    <span class="code-keyword">return</span> {<span class="code-string">"message"</span>: <span class="code-string">"Bienvenue sur l'API"</span>}
+
+@app.route(<span class="code-string">"/api/users"</span>, methods=[<span class="code-string">"GET"</span>])
+<span class="code-keyword">def</span> <span class="code-function">get_users</span>():
+    <span class="code-keyword">return</span> jsonify(utilisateurs)
+
+@app.route(<span class="code-string">"/api/users/&lt;int:user_id&gt;"</span>, methods=[<span class="code-string">"GET"</span>])
+<span class="code-keyword">def</span> <span class="code-function">get_user</span>(user_id):
+    user = <span class="code-builtin">next</span>((u <span class="code-keyword">for</span> u <span class="code-keyword">in</span> utilisateurs <span class="code-keyword">if</span> u[<span class="code-string">"id"</span>] == user_id), <span class="code-keyword">None</span>)
+    <span class="code-keyword">if</span> user:
+        <span class="code-keyword">return</span> jsonify(user)
+    <span class="code-keyword">return</span> jsonify({<span class="code-string">"error"</span>: <span class="code-string">"User not found"</span>}), <span class="code-number">404</span>
+
+@app.route(<span class="code-string">"/api/users"</span>, methods=[<span class="code-string">"POST"</span>])
+<span class="code-keyword">def</span> <span class="code-function">create_user</span>():
+    data = request.get_json()
+    new_user = {
+        <span class="code-string">"id"</span>: <span class="code-builtin">len</span>(utilisateurs) + <span class="code-number">1</span>,
+        <span class="code-string">"nom"</span>: data[<span class="code-string">"nom"</span>]
+    }
+    utilisateurs.append(new_user)
+    <span class="code-keyword">return</span> jsonify(new_user), <span class="code-number">201</span>
+
+<span class="code-keyword">if</span> __name__ == <span class="code-string">"__main__"</span>:
+    app.run(debug=<span class="code-keyword">True</span>)</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Chapter 8: FastAPI -->
+                    <article class="chapter" id="chapter-8">
+                        <header class="chapter__header">
+                            <span class="chapter__number">Chapitre 8</span>
+                            <h2 class="chapter__title">API moderne avec FastAPI</h2>
+                        </header>
+                        <div class="chapter__content">
+                            <h3>Application FastAPI</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python - main.py</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">from</span> fastapi <span class="code-keyword">import</span> FastAPI, HTTPException
+<span class="code-keyword">from</span> pydantic <span class="code-keyword">import</span> BaseModel
+<span class="code-keyword">from</span> typing <span class="code-keyword">import</span> Optional
+
+app = FastAPI(title=<span class="code-string">"Mon API"</span>, version=<span class="code-string">"1.0.0"</span>)
+
+<span class="code-comment"># Modèles Pydantic pour validation</span>
+<span class="code-keyword">class</span> <span class="code-function">UserCreate</span>(BaseModel):
+    nom: <span class="code-builtin">str</span>
+    email: <span class="code-builtin">str</span>
+    age: Optional[<span class="code-builtin">int</span>] = <span class="code-keyword">None</span>
+
+<span class="code-keyword">class</span> <span class="code-function">User</span>(UserCreate):
+    id: <span class="code-builtin">int</span>
+
+users_db = []
+
+@app.get(<span class="code-string">"/"</span>)
+<span class="code-keyword">async</span> <span class="code-keyword">def</span> <span class="code-function">root</span>():
+    <span class="code-keyword">return</span> {<span class="code-string">"message"</span>: <span class="code-string">"Bienvenue sur FastAPI"</span>}
+
+@app.get(<span class="code-string">"/users"</span>, response_model=<span class="code-builtin">list</span>[User])
+<span class="code-keyword">async</span> <span class="code-keyword">def</span> <span class="code-function">get_users</span>():
+    <span class="code-keyword">return</span> users_db
+
+@app.post(<span class="code-string">"/users"</span>, response_model=User, status_code=<span class="code-number">201</span>)
+<span class="code-keyword">async</span> <span class="code-keyword">def</span> <span class="code-function">create_user</span>(user: UserCreate):
+    new_user = User(id=<span class="code-builtin">len</span>(users_db) + <span class="code-number">1</span>, **user.dict())
+    users_db.append(new_user)
+    <span class="code-keyword">return</span> new_user
+
+@app.get(<span class="code-string">"/users/{user_id}"</span>, response_model=User)
+<span class="code-keyword">async</span> <span class="code-keyword">def</span> <span class="code-function">get_user</span>(user_id: <span class="code-builtin">int</span>):
+    user = <span class="code-builtin">next</span>((u <span class="code-keyword">for</span> u <span class="code-keyword">in</span> users_db <span class="code-keyword">if</span> u.id == user_id), <span class="code-keyword">None</span>)
+    <span class="code-keyword">if</span> <span class="code-keyword">not</span> user:
+        <span class="code-keyword">raise</span> HTTPException(status_code=<span class="code-number">404</span>, detail=<span class="code-string">"User not found"</span>)
+    <span class="code-keyword">return</span> user
+
+<span class="code-comment"># Lancer: uvicorn main:app --reload</span>
+<span class="code-comment"># Documentation auto: http://localhost:8000/docs</span></code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Chapter 9: Machine Learning -->
+                    <article class="chapter" id="chapter-9">
+                        <header class="chapter__header">
+                            <span class="chapter__number">Chapitre 9</span>
+                            <h2 class="chapter__title">Introduction au Machine Learning</h2>
+                        </header>
+                        <div class="chapter__content">
+                            <h3>NumPy et Pandas</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">import</span> numpy <span class="code-keyword">as</span> np
+<span class="code-keyword">import</span> pandas <span class="code-keyword">as</span> pd
+
+<span class="code-comment"># NumPy - Tableaux numériques</span>
+arr = np.array([<span class="code-number">1</span>, <span class="code-number">2</span>, <span class="code-number">3</span>, <span class="code-number">4</span>, <span class="code-number">5</span>])
+<span class="code-builtin">print</span>(arr.mean())   <span class="code-comment"># 3.0</span>
+<span class="code-builtin">print</span>(arr.std())    <span class="code-comment"># 1.414...</span>
+
+matrix = np.array([[<span class="code-number">1</span>, <span class="code-number">2</span>], [<span class="code-number">3</span>, <span class="code-number">4</span>]])
+<span class="code-builtin">print</span>(matrix @ matrix)  <span class="code-comment"># Multiplication matricielle</span>
+
+<span class="code-comment"># Pandas - DataFrames</span>
+df = pd.DataFrame({
+    <span class="code-string">"nom"</span>: [<span class="code-string">"Alice"</span>, <span class="code-string">"Bob"</span>, <span class="code-string">"Charlie"</span>],
+    <span class="code-string">"age"</span>: [<span class="code-number">25</span>, <span class="code-number">30</span>, <span class="code-number">35</span>],
+    <span class="code-string">"salaire"</span>: [<span class="code-number">50000</span>, <span class="code-number">60000</span>, <span class="code-number">70000</span>]
+})
+
+<span class="code-builtin">print</span>(df.describe())
+<span class="code-builtin">print</span>(df[df[<span class="code-string">"age"</span>] > <span class="code-number">25</span>])</code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Scikit-learn - Premier modèle</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">from</span> sklearn.datasets <span class="code-keyword">import</span> load_iris
+<span class="code-keyword">from</span> sklearn.model_selection <span class="code-keyword">import</span> train_test_split
+<span class="code-keyword">from</span> sklearn.ensemble <span class="code-keyword">import</span> RandomForestClassifier
+<span class="code-keyword">from</span> sklearn.metrics <span class="code-keyword">import</span> accuracy_score, classification_report
+
+<span class="code-comment"># Charger les données</span>
+iris = load_iris()
+X, y = iris.data, iris.target
+
+<span class="code-comment"># Diviser en train/test</span>
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=<span class="code-number">0.2</span>, random_state=<span class="code-number">42</span>
+)
+
+<span class="code-comment"># Entraîner le modèle</span>
+model = RandomForestClassifier(n_estimators=<span class="code-number">100</span>, random_state=<span class="code-number">42</span>)
+model.fit(X_train, y_train)
+
+<span class="code-comment"># Prédire</span>
+y_pred = model.predict(X_test)
+
+<span class="code-comment"># Évaluer</span>
+<span class="code-builtin">print</span>(<span class="code-string">f"Accuracy: {accuracy_score(y_test, y_pred):.2%}"</span>)
+<span class="code-builtin">print</span>(classification_report(y_test, y_pred, target_names=iris.target_names))</code></pre>
+                                </div>
+                            </div>
+
+                            <h3>Pipeline complet</h3>
+                            <div class="code-block">
+                                <div class="code-block__header">
+                                    <span class="code-block__lang">Python</span>
+                                    <span class="code-block__copy">Copier</span>
+                                </div>
+                                <div class="code-block__body">
+                                    <pre><code><span class="code-keyword">from</span> sklearn.pipeline <span class="code-keyword">import</span> Pipeline
+<span class="code-keyword">from</span> sklearn.preprocessing <span class="code-keyword">import</span> StandardScaler
+<span class="code-keyword">from</span> sklearn.svm <span class="code-keyword">import</span> SVC
+
+<span class="code-comment"># Créer un pipeline</span>
+pipeline = Pipeline([
+    (<span class="code-string">"scaler"</span>, StandardScaler()),      <span class="code-comment"># Normalisation</span>
+    (<span class="code-string">"classifier"</span>, SVC(kernel=<span class="code-string">"rbf"</span>))  <span class="code-comment"># Classification</span>
+])
+
+<span class="code-comment"># Entraîner</span>
+pipeline.fit(X_train, y_train)
+
+<span class="code-comment"># Prédire</span>
+y_pred = pipeline.predict(X_test)
+<span class="code-builtin">print</span>(<span class="code-string">f"Accuracy: {accuracy_score(y_test, y_pred):.2%}"</span>)
+
+<span class="code-comment"># Sauvegarder le modèle</span>
+<span class="code-keyword">import</span> joblib
+joblib.dump(pipeline, <span class="code-string">"model.pkl"</span>)
+
+<span class="code-comment"># Charger le modèle</span>
+loaded_model = joblib.load(<span class="code-string">"model.pkl"</span>)</code></pre>
+                                </div>
+                            </div>
+
+                            <div class="info-box info-box--note">
+                                <div class="info-box__title">🏆 Félicitations !</div>
+                                <div class="info-box__content">
+                                    Vous avez terminé le parcours complet Learn Python ! Vous maîtrisez maintenant les concepts 
+                                    fondamentaux jusqu'aux techniques expertes : programmation asynchrone, métaclasses, 
+                                    création de packages, développement web et machine learning. Continuez à pratiquer 
+                                    et à créer des projets pour consolider vos connaissances !
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Navigation -->
+                    <nav class="chapter-nav">
+                        <a href="advanced.html" class="chapter-nav__link chapter-nav__link--prev">
+                            <svg class="chapter-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M19 12H5M12 19l-7-7 7-7"/>
+                            </svg>
+                            <div>
+                                <span class="chapter-nav__label">Précédent</span>
+                                <span class="chapter-nav__title">Niveau Avancé</span>
+                            </div>
+                        </a>
+                        <a href="index.html" class="chapter-nav__link chapter-nav__link--next">
+                            <div>
+                                <span class="chapter-nav__label">Retour</span>
+                                <span class="chapter-nav__title">Accueil</span>
+                            </div>
+                            <svg class="chapter-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__bottom">
+                <p class="footer__copyright">© 2024 Learn Python. Tous droits réservés.</p>
+                <p class="footer__legal">Site pédagogique fictif – Créé à des fins éducatives.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
